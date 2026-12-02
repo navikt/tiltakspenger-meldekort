@@ -47,7 +47,9 @@ PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3000/ PW_TEST_CONNECT_EXPOSE_NETWORK=
 Image-taggen må følge versjonen av `@playwright/test` i `package.json`.
 
 #### Med integrasjon mot tiltakspenger-meldekort-api kjørende lokalt:
-Dersom du setter `BRUK_LOKAL_FAKE_AUTH: true` benyttes fake auth mot meldekort-api. Sett `LOKAL_FNR: <fnr i din lokale mk-api db>` for å autentisere som bruker med valgt fnr.
+Start meldekort-api med `LokalMain` (port 8083).
+`BRUK_LOKAL_FAKE_AUTH: true` fra `.env-template` gjør at frontenden sender et fake token til meldekort-api i stedet for å veksle et ekte token, så ingen innlogging trengs lokalt.
+Sett `LOKAL_FNR: <fnr i din lokale meldekort-api-database>` for å autentisere som bruker med valgt fnr.
 
 Appen kan da nåes på http://localhost:3050/tiltakspenger/meldekort
 
