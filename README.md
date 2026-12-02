@@ -51,12 +51,6 @@ Dersom du setter `BRUK_LOKAL_FAKE_AUTH: true` benyttes fake auth mot meldekort-a
 
 Appen kan da nåes på http://localhost:3050/tiltakspenger/meldekort
 
-### Lokalt oppsett for hele verdikjeden
-Dersom du setter `BRUK_LOKAL_FAKE_AUTH: false` må hele verdikjeden med autentisering kjøres opp lokalt. Benytt da http://localhost:2223/tiltakspenger/meldekort for å nå appen via Wonderwall.
-
-Hele verdikjeden kan kjøres opp lokalt, med noen komponenter mocket ut. Dette er satt opp med docker-compose
-i [tiltakspenger-meta-repo](https://github.com/navikt/tiltakspenger).
-
 Se på [denne siden](https://confluence.adeo.no/display/POAO/Ny+Utvikler+i+Tiltakspenger) for tips til lokalt oppsett av
 utviklingsmiljø.
 
