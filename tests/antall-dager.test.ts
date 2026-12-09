@@ -143,6 +143,14 @@ test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, (
 
             await fyllUtSteg(page, utfylling);
             await expect(page).toHaveURL(/send-inn$/);
+            await expect(
+                page.getByText(
+                    tekst('forFaDagerVarsel', {
+                        antall: utfylling.fravær.length + utfylling.lønn + utfylling.deltatt,
+                        maks: antallDager,
+                    }),
+                ),
+            ).toBeVisible();
 
             await checkbox(page, 'oppsummeringBekrefterRiktigeOpplysninger').click();
             await knapp(page, 'sendInn').click();

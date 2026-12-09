@@ -1,23 +1,25 @@
+import { useEffect } from 'react';
+import { BodyLong, Button, Heading } from '@navikt/ds-react';
+import { ArrowRightIcon } from '@navikt/aksel-icons';
 import { Tekst } from '@components/tekst/Tekst';
-import { BekreftelseCheckbox } from '@components/bekreftelse/BekreftelseCheckbox';
-import { useEffect, useState } from 'react';
-import { FlashingButton } from '@components/flashing-button/FlashingButton';
+import { EksternLenke } from '@components/lenke/EksternLenke';
 import { useRouting } from '@routing/useRouting';
 import { getPathForMeldekortSteg } from '@meldekort/common/siteRoutePaths';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
+import { useSpråk } from '@context/språk/useSpråk';
 
 import style from './TilUtfylling.module.css';
+
+const riktigeOpplysningerUrl = 'https://www.nav.no/endringer';
 
 type Props = {
     nesteMeldekort: Meldekort;
 };
 
 export const TilUtfylling = ({ nesteMeldekort }: Props) => {
-    const [harBekreftet, setHarBekreftet] = useState(false);
-    const [visFeil, setVisFeil] = useState(false);
     const { setMeldekortSteg, setMeldekortUtfylling } = useMeldekortUtfylling();
-
+    const { getTekstForSpråk } = useSpråk();
     const { navigate } = useRouting();
 
     useEffect(() => {
@@ -27,30 +29,29 @@ export const TilUtfylling = ({ nesteMeldekort }: Props) => {
 
     return (
         <>
-            <BekreftelseCheckbox
-                onChange={(checked) => {
-                    setVisFeil(false);
-                    setHarBekreftet(checked);
-                }}
-                checked={harBekreftet}
-                label={<Tekst id={'forsideBekrefter'} />}
-                error={visFeil && <Tekst id={'forsideBekrefterFeil'} />}
-            />
-            <FlashingButton
+            <div className={style.riktigeOpplysninger}>
+                <Heading level={'3'} size={'xsmall'} spacing={true}>
+                    <Tekst id={'forsideRiktigeOpplysningerTittel'} />
+                </Heading>
+                <BodyLong>
+                    <Tekst id={'forsideRiktigeOpplysningerTekst'} />
+                </BodyLong>
+                <EksternLenke href={riktigeOpplysningerUrl}>
+                    {getTekstForSpråk({ id: 'forsideRiktigeOpplysningerLenke' })}
+                </EksternLenke>
+            </div>
+            <Button
                 className={style.knapp}
                 variant={'primary'}
+                icon={<ArrowRightIcon aria-hidden />}
+                iconPosition={'right'}
                 onClick={() => {
-                    if (!harBekreftet) {
-                        setVisFeil(true);
-                        return false;
-                    }
                     setMeldekortSteg('utfylling');
                     navigate(getPathForMeldekortSteg('utfylling', nesteMeldekort.id));
-                    return true;
                 }}
             >
                 <Tekst id={'startUtfylling'} />
-            </FlashingButton>
+            </Button>
         </>
     );
 };

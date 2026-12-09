@@ -33,6 +33,8 @@ export const teksterNb = {
         `Du har fylt ut for mange dager. Gå tilbake og fjern dager slik at du har nøyaktig ${dager(maks)}.`,
     forFaDagerEnkel: ({ maks }: { maks: number }) =>
         `Du har fylt ut for få dager. Gå tilbake og legg til dager slik at du har nøyaktig ${dager(maks)}.`,
+    forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
+        `Du har bare fylt ut ${antall} av ${dager(maks)}. Du må fylle ut alle dagene før du kan sende inn meldekortet.`,
     ingenDagerFyltUt: 'Du må fylle ut minst én dag med fravær, lønn eller deltagelse.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `Du har ${antall} tiltaksdag${antall === 1 ? '' : 'er'} i denne perioden.`,
@@ -45,13 +47,18 @@ export const teksterNb = {
         `Selv om du har deltatt flere dager, kan du bare få tiltakspenger for ${dager(maks)} i denne perioden. Fjern dager slik at du har fylt ut nøyaktig ${dager(maks)}.`,
 
     sideTittel: 'Meldekort for tiltakspenger',
+    forsideHilsen: 'Hei!',
+    forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
+        `Meldekort for uke ${uke1} og ${uke2}`,
+    forsideRiktigeOpplysningerTittel: 'Takk for at du er ærlig',
+    forsideRiktigeOpplysningerTekst: 'Det er viktig at du gir oss riktige opplysninger.',
+    forsideRiktigeOpplysningerLenke: 'Les mer om viktigheten av å gi riktige opplysninger.',
     forsideGuidePanelLenkeTekst:
         'Ta kontakt med Nav hvis du er usikker på hvordan du skal fylle inn meldekortet.',
     forsideIngress: [
         'For å få utbetalt tiltakspenger må du som deltar på tiltak hos Nav, sende meldekort hver 14. dag. Vi bruker informasjonen til å regne ut hvor mye du skal ha utbetalt i tiltakspenger. Utbetalingen skjer normalt automatisk.',
         'Vi deler informasjon fra meldekortet med andre systemer i Nav fordi informasjonen har betydning for oppfølgingen du får av Nav.',
     ],
-    forsideBekrefter: 'Jeg bekrefter at jeg vil fylle ut meldekortet så riktig som jeg kan',
     forsideBekrefterFeil: 'Du må bekrefte for å gå videre',
     forsideSeOgEndre: 'Se meldekort du har sendt inn tidligere.',
     forsideIngenMeldekortSoknadUnderBehandling:

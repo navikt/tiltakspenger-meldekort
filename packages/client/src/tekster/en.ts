@@ -33,6 +33,8 @@ export const teksterEn = {
         `You have filled in too many days. Go back and remove days so that you have exactly ${days(maks)}.`,
     forFaDagerEnkel: ({ maks }: { maks: number }) =>
         `You have filled in too few days. Go back and add days so that you have exactly ${days(maks)}.`,
+    forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
+        `You have only filled in ${antall} of ${days(maks)}. You must fill in all the days before you can submit the employment status form.`,
     ingenDagerFyltUt: 'You must select at least one day with absence, paid wage or participation.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `You have ${days(antall)} with employment scheme activities in this period.`,
@@ -45,14 +47,19 @@ export const teksterEn = {
         `Even if you participated on more days, you can only receive benefits for ${days(maks)} in this period. Remove days so that you have filled in exactly ${days(maks)}.`,
 
     sideTittel: 'Employment status form for employment scheme benefits',
+    forsideHilsen: 'Hi!',
+    forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
+        `Employment status form for week ${uke1} and ${uke2}`,
+    forsideRiktigeOpplysningerTittel: 'Thank you for being honest',
+    forsideRiktigeOpplysningerTekst: 'It is important that you give us correct information.',
+    forsideRiktigeOpplysningerLenke:
+        'Read more about the importance of giving correct information.',
     forsideGuidePanelLenkeTekst:
         'Please contact Nav if you are not sure how to fill out the employment status form.',
     forsideIngress: [
         'To receive employment scheme benefits, all scheme participants must submit an employment status form every 14 days. We use this information to calculate your employment scheme benefits. The payment is normally processed automatically.',
         'We share the information you provide in the employment status form with other systems within Nav, because this information is relevant for the follow-up you receive from Nav.',
     ],
-    forsideBekrefter:
-        'I confirm that I will fill out the employment status form correctly, to the best of my ability',
     forsideBekrefterFeil: 'You must confirm to proceed',
     forsideSeOgEndre: 'See previous employment status form(s).',
     forsideIngenMeldekortSoknadUnderBehandling:

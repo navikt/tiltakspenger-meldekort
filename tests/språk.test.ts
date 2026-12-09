@@ -163,7 +163,6 @@ test.describe('Navigering i appen beholder språket', () => {
     test('knapper i utfyllingen', async ({ page }) => {
         await gåTil(page, '/en');
 
-        await page.getByRole('checkbox', { name: tekstPå('en', 'forsideBekrefter') }).click();
         await knapp(page, 'en', 'startUtfylling').click();
         await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut/en`);
 

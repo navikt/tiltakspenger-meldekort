@@ -95,8 +95,12 @@ export const Steg2_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
 
     if (!meldekortUtfylling) return;
 
-    const { harIngenDagerBesvart, harForMangeDagerBesvart, harForFaDagerBesvart } =
-        antallDagerValidering(brukersMeldekort, meldekortUtfylling);
+    const {
+        antallDagerBesvart,
+        harIngenDagerBesvart,
+        harForMangeDagerBesvart,
+        harForFaDagerBesvart,
+    } = antallDagerValidering(brukersMeldekort, meldekortUtfylling);
 
     const tilbakeTilUtfylling = () => {
         setMeldekortSteg('utfylling');
@@ -145,6 +149,17 @@ export const Steg2_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
 
     return (
         <MeldekortStegWrapper periodeUnderStegtittel>
+            {harForFaDagerBesvart && !harIngenDagerBesvart && (
+                <Infokort variant={'advarsel'} className={style.forFaDagerVarsel}>
+                    <Tekst
+                        id={'forFaDagerVarsel'}
+                        resolverProps={{
+                            antall: antallDagerBesvart,
+                            maks: brukersMeldekort.maksAntallDager,
+                        }}
+                    />
+                </Infokort>
+            )}
             <OppsummeringPanel
                 meldekort={meldekortUtfylling}
                 maksAntallDager={brukersMeldekort.maksAntallDager}

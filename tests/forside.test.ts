@@ -1,12 +1,5 @@
 import { expect, test } from './helpers/mockApi';
-import {
-    axeTestUtenDekoratøren,
-    checkbox,
-    gåTil,
-    knapp,
-    tekst,
-    testsBaseUrl,
-} from './helpers/utils';
+import { axeTestUtenDekoratøren, gåTil, knapp, tekst, testsBaseUrl } from './helpers/utils';
 import { nyMeldekortTilUtfylling } from './test-data-generators/MeldekortTestData';
 import { nyMeldekortBruker } from './test-data-generators/MeldekortBrukerTestData';
 
@@ -20,18 +13,17 @@ test.beforeEach(async ({ page, mockApi }) => {
     await gåTil(page, '/');
 });
 
-test('Kan navigere til meldekort utfyllingen etter bekreftelse', async ({ page }) => {
-    const startUtfyllingKnapp = knapp(page, 'startUtfylling');
-    const bekreftVarsel = page.getByText(tekst('forsideBekrefterFeil'));
+test('Viser meldekortet som kan fylles ut', async ({ page }) => {
+    await expect(
+        page.getByRole('heading', {
+            name: tekst('forsideMeldekortTittel', { uke1: meldekort.uke1, uke2: meldekort.uke2 }),
+        }),
+    ).toBeVisible();
+    await expect(page.getByText(tekst('forsideRiktigeOpplysningerTittel'))).toBeVisible();
+});
 
-    await startUtfyllingKnapp.click();
-    await expect(bekreftVarsel).toBeVisible();
-    await expect(page).toHaveURL(`${testsBaseUrl}/`);
-
-    await checkbox(page, 'forsideBekrefter').click();
-    await expect(bekreftVarsel).toBeHidden();
-
-    await startUtfyllingKnapp.click();
+test('Kan navigere til meldekort utfyllingen', async ({ page }) => {
+    await knapp(page, 'startUtfylling').click();
     await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut`);
 });
 
