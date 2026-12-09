@@ -4,6 +4,7 @@ import { Tekst } from '@components/tekst/Tekst';
 import { antallDagerValidering } from '@utils/utfyllingValidering';
 import React from 'react';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
+import { useSpråk } from '@context/språk/useSpråk';
 
 type Props = {
     brukersMeldekort: Meldekort;
@@ -14,8 +15,13 @@ type Props = {
 
 export const DagerUtfyltTeller = React.forwardRef<HTMLDivElement, Props>(
     ({ brukersMeldekort, meldekortUtfylling, visValideringsfeil, className }, ref) => {
-        const { harForMangeDagerBesvart, antallDagerBesvart, harIngenDagerBesvart } =
-            antallDagerValidering(brukersMeldekort, meldekortUtfylling);
+        const { getTekstForSpråk } = useSpråk();
+        const {
+            harForMangeDagerBesvart,
+            antallDagerBesvart,
+            harIngenDagerBesvart,
+            harForFaDagerBesvart,
+        } = antallDagerValidering(brukersMeldekort, meldekortUtfylling);
         const { maksAntallDager } = brukersMeldekort;
 
         return (
@@ -26,7 +32,20 @@ export const DagerUtfyltTeller = React.forwardRef<HTMLDivElement, Props>(
                         resolverProps={{ antall: antallDagerBesvart, maks: maksAntallDager }}
                     />
                 </BodyLong>
-                {visValideringsfeil && harIngenDagerBesvart && (
+                {visValideringsfeil && harForFaDagerBesvart && (
+                    <Infokort
+                        variant={'advarsel'}
+                        header={getTekstForSpråk({ id: 'forFaDagerTittel' })}
+                        ref={ref}
+                        tabIndex={-1}
+                    >
+                        <Tekst
+                            id={'forFaDagerVarsel'}
+                            resolverProps={{ antall: antallDagerBesvart, maks: maksAntallDager }}
+                        />
+                    </Infokort>
+                )}
+                {visValideringsfeil && harIngenDagerBesvart && !harForFaDagerBesvart && (
                     <Infokort variant={'advarsel'} ref={ref} tabIndex={-1}>
                         <Tekst id={'ingenDagerFyltUt'} />
                     </Infokort>

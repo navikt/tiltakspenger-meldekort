@@ -33,16 +33,14 @@ export const teksterEn = {
         `You have filled in too many days. Go back and remove days so that you have exactly ${days(maks)}.`,
     forFaDagerEnkel: ({ maks }: { maks: number }) =>
         `You have filled in too few days. Go back and add days so that you have exactly ${days(maks)}.`,
+    forFaDagerTittel: 'You must answer for all the days',
     forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
-        `You have only filled in ${antall} of ${days(maks)}. You must fill in all the days before you can submit the employment status form.`,
+        `You are entitled to benefits for ${days(maks)} in these two weeks, but have only answered for ${antall}. Answer for ${days(maks - antall)} more, and you can submit the employment status form.`,
     ingenDagerFyltUt: 'You must select at least one day with absence, paid wage or participation.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `You have ${days(antall)} with employment scheme activities in this period.`,
     antallDagerRegistrert: ({ antall, maks }: { antall: number; maks: number }) =>
         `${antall} of ${days(maks)} reported`,
-    forFaDagerBekreftelse:
-        'You have not filled in all the days you are registered with employment scheme activities. Do you want to continue anyway?',
-    forFaDagerBekreftelseFeil: 'You must confirm to continue',
     forMangeDagerBesvart: ({ maks }: { maks: number }) =>
         `Even if you participated on more days, you can only receive benefits for ${days(maks)} in this period. Remove days so that you have filled in exactly ${days(maks)}.`,
 

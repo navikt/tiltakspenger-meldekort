@@ -55,23 +55,38 @@ test.describe('Meldekort steg', () => {
     test('Kan ikke gå videre uten å fylle ut noen dager', async ({ page }) => {
         await knapp(page, 'neste').click();
 
-        await expect(page.getByText(tekst('ingenDagerFyltUt'))).toBeVisible();
+        await expect(page.locator(':focus')).toContainText(tekst('forFaDagerTittel'));
+        await expect(
+            page.getByText(
+                tekst('forFaDagerVarsel', { antall: 0, maks: meldekort.maksAntallDager }),
+            ),
+        ).toBeVisible();
         await expect(page).toHaveURL(/fyll-ut$/);
         await axeTestUtenDekoratøren(page, 'Utfylling uten utfylte dager');
     });
 
-    test('Må bekrefte for å gå videre med for få dager utfylt', async ({ page }) => {
-        await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+    test('Kan ikke gå videre før alle dagene er fylt ut', async ({ page }) => {
+        const forFaDager = page.getByText(tekst('forFaDagerTittel'));
 
-        const bekreftelse = checkbox(page, 'forFaDagerBekreftelse');
-        await expect(bekreftelse).toBeVisible();
+        for (let i = 0; i < meldekort.maksAntallDager - 1; ++i) {
+            await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+        }
+        await expect(forFaDager).toBeHidden();
 
         await knapp(page, 'neste').click();
-        await expect(page.getByText(tekst('forFaDagerBekreftelseFeil'))).toBeVisible();
+        await expect(forFaDager).toBeVisible();
+        await expect(
+            page.getByText(
+                tekst('forFaDagerVarsel', {
+                    antall: meldekort.maksAntallDager - 1,
+                    maks: meldekort.maksAntallDager,
+                }),
+            ),
+        ).toBeVisible();
         await expect(page).toHaveURL(/fyll-ut$/);
 
-        await bekreftelse.click();
-        await expect(page.getByText(tekst('forFaDagerBekreftelseFeil'))).toBeHidden();
+        await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+        await expect(forFaDager).toBeHidden();
         await knapp(page, 'neste').click();
         await expect(page).toHaveURL(/send-inn$/);
     });
@@ -221,7 +236,7 @@ test.describe('kontroll av helg av meldekortet', () => {
             });
 
             await forventHelgedager();
-            await fyllUtSteg(page, { fravær: 0, lønn: 0, deltatt: 1 });
+            await fyllUtSteg(page, { fravær: 0, lønn: 0, deltatt: meldekort.maksAntallDager });
 
             await expect(page).toHaveURL(/send-inn$/);
         });

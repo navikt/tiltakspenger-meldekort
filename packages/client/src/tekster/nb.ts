@@ -33,16 +33,14 @@ export const teksterNb = {
         `Du har fylt ut for mange dager. Gå tilbake og fjern dager slik at du har nøyaktig ${dager(maks)}.`,
     forFaDagerEnkel: ({ maks }: { maks: number }) =>
         `Du har fylt ut for få dager. Gå tilbake og legg til dager slik at du har nøyaktig ${dager(maks)}.`,
+    forFaDagerTittel: 'Du må svare for alle dagene',
     forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
-        `Du har bare fylt ut ${antall} av ${dager(maks)}. Du må fylle ut alle dagene før du kan sende inn meldekortet.`,
+        `Du har rett til tiltakspenger for ${dager(maks)} i disse to ukene, men har bare svart for ${antall}. Svar for ${dager(maks - antall)} til, så kan du sende inn meldekortet.`,
     ingenDagerFyltUt: 'Du må fylle ut minst én dag med fravær, lønn eller deltagelse.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `Du har ${antall} tiltaksdag${antall === 1 ? '' : 'er'} i denne perioden.`,
     antallDagerRegistrert: ({ antall, maks }: { antall: number; maks: number }) =>
         `${antall} av ${dager(maks)} registrert`,
-    forFaDagerBekreftelse:
-        'Du har ikke fylt ut alle dagene du er registrert med tiltak. Ønsker du allikevel å gå videre?',
-    forFaDagerBekreftelseFeil: 'Du må bekrefte for å gå videre',
     forMangeDagerBesvart: ({ maks }: { maks: number }) =>
         `Selv om du har deltatt flere dager, kan du bare få tiltakspenger for ${dager(maks)} i denne perioden. Fjern dager slik at du har fylt ut nøyaktig ${dager(maks)}.`,
 

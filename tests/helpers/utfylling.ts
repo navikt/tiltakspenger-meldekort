@@ -51,8 +51,7 @@ export const velgStatusForNesteDag = async (page: Page, valg: UtfyllingValgTekst
 };
 
 /**
- * Fyller ut dagene i rekkefølge (fravær, lønn, deltatt) og går videre til oppsummeringen.
- * Bekrefter at bruker vil gå videre dersom det er fylt ut for få dager.
+ * Fyller ut dagene i rekkefølge (fravær, lønn, deltatt) og trykker på neste steg.
  */
 export const fyllUtSteg = async (page: Page, utfylling: Utfylling) => {
     const fraværstyper: Fraværstype[] =
@@ -68,11 +67,6 @@ export const fyllUtSteg = async (page: Page, utfylling: Utfylling) => {
 
     for (const v of valg) {
         await velgStatusForNesteDag(page, v);
-    }
-
-    const forFaDagerBekreftelse = checkbox(page, 'forFaDagerBekreftelse');
-    if (await forFaDagerBekreftelse.isVisible()) {
-        await forFaDagerBekreftelse.click();
     }
 
     await knapp(page, 'neste').click();

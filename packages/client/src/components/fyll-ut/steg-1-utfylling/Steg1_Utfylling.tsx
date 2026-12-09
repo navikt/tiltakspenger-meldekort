@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { BodyLong, ReadMore, VStack } from '@navikt/ds-react';
 import { Infokort } from '@components/infokort/Infokort';
 import { Kalender } from '@components/kalender/Kalender';
@@ -9,7 +9,6 @@ import { MeldekortStegWrapper } from '@components/fyll-ut/MeldekortStegWrapper';
 import { MeldekortStegButtons } from '@components/fyll-ut/MeldekortStegButtons';
 import { useInitMeldekortSteg } from '@components/fyll-ut/useInitMeldekortSteg';
 import { TidsstyrteMeldekortVarsler } from '@components/varsler/TidsstyrteMeldekortVarsler';
-import { BekreftelseCheckbox } from '@components/bekreftelse/BekreftelseCheckbox';
 import { useRouting } from '@routing/useRouting';
 import { getPath, getPathForMeldekortSteg, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { antallDagerValidering } from '@utils/utfyllingValidering';
@@ -52,31 +51,16 @@ const Utfylling = ({
     const { getTekstForSpråk } = useSpråk();
 
     const varselRef = useRef<HTMLDivElement>(null);
-    const bekreftForFåDagerId = useId();
 
     const [visAntallDagerFeil, setVisAntallDagerFeil] = useState(false);
-    const [forFåDagerBekreftet, setForFåDagerBekreftet] = useState(false);
-    const [visForFåDagerFeil, setVisForFåDagerFeil] = useState(false);
 
-    const {
-        antallDagerBesvart,
-        harForMangeDagerBesvart,
-        harIngenDagerBesvart,
-        harForFaDagerBesvart,
-    } = antallDagerValidering(brukersMeldekort, meldekortUtfylling);
-
-    const skalBekrefteForFåDager = harForFaDagerBesvart && antallDagerBesvart > 0;
+    const { harForMangeDagerBesvart, harIngenDagerBesvart, harForFaDagerBesvart } =
+        antallDagerValidering(brukersMeldekort, meldekortUtfylling);
 
     const gåTilNesteSteg = () => {
-        if (harIngenDagerBesvart || harForMangeDagerBesvart) {
+        if (harIngenDagerBesvart || harForFaDagerBesvart || harForMangeDagerBesvart) {
             setVisAntallDagerFeil(true);
             setTimeout(() => varselRef.current?.focus());
-            return false;
-        }
-
-        if (skalBekrefteForFåDager && !forFåDagerBekreftet) {
-            setVisForFåDagerFeil(true);
-            document.getElementById(bekreftForFåDagerId)?.focus();
             return false;
         }
 
@@ -122,24 +106,6 @@ const Utfylling = ({
                 className={style.teller}
                 ref={varselRef}
             />
-
-            {skalBekrefteForFåDager && (
-                <div className={style.bekreftelse}>
-                    <BekreftelseCheckbox
-                        id={bekreftForFåDagerId}
-                        label={<Tekst id={'forFaDagerBekreftelse'} />}
-                        checked={forFåDagerBekreftet}
-                        onChange={(checked) => {
-                            setForFåDagerBekreftet(checked);
-                            setVisForFåDagerFeil(false);
-                        }}
-                        error={
-                            visForFåDagerFeil &&
-                            !forFåDagerBekreftet && <Tekst id={'forFaDagerBekreftelseFeil'} />
-                        }
-                    />
-                </div>
-            )}
 
             <div className={style.knapper}>
                 <MeldekortStegButtons

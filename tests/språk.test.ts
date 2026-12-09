@@ -166,8 +166,9 @@ test.describe('Navigering i appen beholder språket', () => {
         await knapp(page, 'en', 'startUtfylling').click();
         await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut/en`);
 
-        await velgStatusForFørsteDag(page, 'en');
-        await page.getByRole('checkbox', { name: tekstPå('en', 'forFaDagerBekreftelse') }).click();
+        for (let i = 0; i < meldekort.maksAntallDager; ++i) {
+            await velgStatusForFørsteDag(page, 'en');
+        }
         await knapp(page, 'en', 'neste').click();
         await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/send-inn/en`);
 

@@ -1,5 +1,5 @@
 import test, { expect, Page } from '@playwright/test';
-import { checkbox, gåTil, knapp, tekst, testsBaseUrl } from './helpers/utils';
+import { gåTil, tekst, testsBaseUrl } from './helpers/utils';
 import {
     antallDagerMedStatus,
     Fraværstype,
@@ -138,11 +138,11 @@ test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, (
     }
 
     for (const utfylling of forFå) {
-        test(`stoppes ved innsending med for få dager: ${utfylling.navn}`, async ({ page }) => {
+        test(`stoppes på utfyllingen med for få dager: ${utfylling.navn}`, async ({ page }) => {
             const innsendinger = registrerInnsendinger(page);
 
             await fyllUtSteg(page, utfylling);
-            await expect(page).toHaveURL(/send-inn$/);
+
             await expect(
                 page.getByText(
                     tekst('forFaDagerVarsel', {
@@ -151,14 +151,7 @@ test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, (
                     }),
                 ),
             ).toBeVisible();
-
-            await checkbox(page, 'oppsummeringBekrefterRiktigeOpplysninger').click();
-            await knapp(page, 'sendInn').click();
-
-            await expect(
-                page.getByText(tekst('forFaDagerEnkel', { maks: antallDager })),
-            ).toBeVisible();
-            await expect(page).toHaveURL(/send-inn$/);
+            await expect(page).toHaveURL(/fyll-ut$/);
             expect(innsendinger).toHaveLength(0);
         });
     }
