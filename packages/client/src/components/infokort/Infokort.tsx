@@ -5,9 +5,9 @@ import {
     InformationSquareIcon,
     XMarkOctagonIcon,
 } from '@navikt/aksel-icons';
-import { ComponentProps, forwardRef, PropsWithChildren, ReactNode } from 'react';
+import { ComponentPropsWithoutRef, forwardRef, PropsWithChildren, ReactNode } from 'react';
 
-type InfocardProps = ComponentProps<typeof InfoCard>;
+type InfocardProps = ComponentPropsWithoutRef<typeof InfoCard>;
 
 export type InfokortVariant = 'feil' | 'advarsel' | 'info' | 'suksess';
 
