@@ -1,4 +1,4 @@
-import { MeldekortBrukerMedSak } from '@meldekort/common/typer/meldekort-bruker';
+import { BrukerNavn, MeldekortBrukerMedSak } from '@meldekort/common/typer/meldekort-bruker';
 import { TekstSegmenter } from '@components/tekst/TekstSegmenter';
 import { IkkeKlarTilUtfylling } from '@components/forside/ikke-klar-til-utfylling/IkkeKlarTilUtfylling';
 import { TilUtfylling } from '@components/forside/til-utfylling/TilUtfylling';
@@ -18,7 +18,7 @@ type Props = {
 };
 
 export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
-    const { nesteMeldekort } = meldekortBruker;
+    const { nesteMeldekort, navn } = meldekortBruker;
     const { getTekstForSpråk, valgtSpråk } = useSpråk();
 
     const meldekortTilUtfylling =
@@ -28,7 +28,14 @@ export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
         <>
             <GuidePanel poster={true} className={style.guide}>
                 <BodyShort size={'large'} weight={'semibold'} spacing={true}>
-                    <Tekst id={'forsideHilsen'} />
+                    {navn ? (
+                        <Tekst
+                            id={'forsideHilsenMedNavn'}
+                            resolverProps={{ navn: fulltNavn(navn) }}
+                        />
+                    ) : (
+                        <Tekst id={'forsideHilsen'} />
+                    )}
                 </BodyShort>
                 <EksternLenke href={'https://www.nav.no/kontaktoss'}>
                     {getTekstForSpråk({ id: 'forsideGuidePanelLenkeTekst' })}
@@ -70,3 +77,6 @@ export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
         </>
     );
 };
+
+const fulltNavn = ({ fornavn, mellomnavn, etternavn }: BrukerNavn) =>
+    [fornavn, mellomnavn, etternavn].filter(Boolean).join(' ');

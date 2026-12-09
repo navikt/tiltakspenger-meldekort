@@ -46,6 +46,7 @@ export const teksterNb = {
 
     sideTittel: 'Meldekort for tiltakspenger',
     forsideHilsen: 'Hei!',
+    forsideHilsenMedNavn: ({ navn }: { navn: string }) => `Hei, ${navn}!`,
     forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
         `Meldekort for uke ${uke1} og ${uke2}`,
     forsideRiktigeOpplysningerTittel: 'Takk for at du er ærlig',

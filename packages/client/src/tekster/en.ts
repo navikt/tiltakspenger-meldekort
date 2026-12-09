@@ -46,6 +46,7 @@ export const teksterEn = {
 
     sideTittel: 'Employment status form for employment scheme benefits',
     forsideHilsen: 'Hi!',
+    forsideHilsenMedNavn: ({ navn }: { navn: string }) => `Hi, ${navn}!`,
     forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
         `Employment status form for week ${uke1} and ${uke2}`,
     forsideRiktigeOpplysningerTittel: 'Thank you for being honest',
