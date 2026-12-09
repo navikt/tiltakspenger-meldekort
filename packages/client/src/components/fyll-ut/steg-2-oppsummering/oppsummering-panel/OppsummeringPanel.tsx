@@ -1,4 +1,4 @@
-import { BodyShort, FormSummary, HStack, VStack } from '@navikt/ds-react';
+import { BodyShort, FormSummary, HStack } from '@navikt/ds-react';
 import {
     Meldekort,
     MeldekortDag,
@@ -12,25 +12,25 @@ import {
     delOppIUker,
     statusTilTekstId,
 } from '@components/kalender/meldekortDagUtils';
-import { formatterDatoNumerisk, getUkenummer } from '@utils/datetime';
+import { formatterDatoNumerisk, formatterUkedag, getUkenummer } from '@utils/datetime';
 import { useSpråk } from '@context/språk/useSpråk';
 import { StatiskTekstId } from '@tekster/typer';
+import { classNames } from '@utils/classNames';
 
 import style from './OppsummeringPanel.module.css';
 
 type Props = {
     meldekort: Meldekort;
-    maksAntallDager: number;
     kanFylleUtHelg: boolean;
 };
 
-export const OppsummeringPanel = ({ meldekort, maksAntallDager, kanFylleUtHelg }: Props) => {
+export const OppsummeringPanel = ({ meldekort, kanFylleUtHelg }: Props) => {
     const uker = delOppIUker(meldekort.dager, kanFylleUtHelg);
 
-    const antallDagerDeltatt = meldekort.dager.filter(
+    const deltattUker = filtrerUker(
+        uker,
         (dag) => dag.status === MeldekortDagStatus.DELTATT_UTEN_LØNN_I_TILTAKET,
-    ).length;
-
+    );
     const fraværUker = filtrerUker(uker, (dag) => dagStatusMedFravær.has(dag.status));
     const lønnUker = filtrerUker(
         uker,
@@ -45,15 +45,14 @@ export const OppsummeringPanel = ({ meldekort, maksAntallDager, kanFylleUtHelg }
                 </FormSummary.Heading>
             </FormSummary.Header>
             <FormSummary.Answers>
-                <FormSummary.Answer>
-                    <Label tekstId={'oppsummeringAntallDeltatt'} meldekortId={meldekort.id} />
-                    <FormSummary.Value>
-                        <Tekst
-                            id={'oppsummeringAntallDeltattVerdi'}
-                            resolverProps={{ antall: antallDagerDeltatt, maks: maksAntallDager }}
-                        />
-                    </FormSummary.Value>
-                </FormSummary.Answer>
+                {deltattUker.length > 0 && (
+                    <FormSummary.Answer>
+                        <Label tekstId={'oppsummeringAntallDeltatt'} meldekortId={meldekort.id} />
+                        <FormSummary.Value>
+                            <DagerPerUke uker={deltattUker} />
+                        </FormSummary.Value>
+                    </FormSummary.Answer>
+                )}
                 {fraværUker.length > 0 && (
                     <FormSummary.Answer>
                         <Label tekstId={'oppsummeringFravær'} meldekortId={meldekort.id} />
@@ -112,10 +111,10 @@ const DagerPerUke = ({ uker, visStatus }: { uker: Uke[]; visStatus?: boolean }) 
     const { valgtSpråk, getTekstForSpråk } = useSpråk();
 
     return (
-        <VStack className={style.uker}>
+        <div className={classNames(style.uker, visStatus && style.medStatus)}>
             {uker.map(({ alleDager, valgteDager }) => (
                 <div key={alleDager[0].dag} className={style.uke}>
-                    <BodyShort weight={'semibold'} spacing>
+                    <BodyShort weight={'semibold'} className={style.ukeTittel}>
                         <Tekst
                             id={'oppsummeringUke'}
                             resolverProps={{
@@ -132,23 +131,22 @@ const DagerPerUke = ({ uker, visStatus }: { uker: Uke[]; visStatus?: boolean }) 
                         />
                     </BodyShort>
                     <ul className={style.dager}>
-                        {valgteDager.map((dag) => {
-                            const datoTekst = formatterDatoNumerisk({
-                                dato: dag.dag,
-                                medUkeDag: true,
-                                locale: valgtSpråk,
-                            });
-                            return (
-                                <li key={dag.dag}>
-                                    {visStatus
-                                        ? `${datoTekst} – ${getTekstForSpråk({ id: statusTilTekstId[dag.status] })}`
-                                        : datoTekst}
-                                </li>
-                            );
-                        })}
+                        {valgteDager.map((dag) => (
+                            <li key={dag.dag} className={style.dag}>
+                                <span>{formatterUkedag(dag.dag, valgtSpråk)}</span>
+                                <span>
+                                    {formatterDatoNumerisk({ dato: dag.dag, locale: valgtSpråk })}
+                                </span>
+                                {visStatus && (
+                                    <span className={style.status}>
+                                        {getTekstForSpråk({ id: statusTilTekstId[dag.status] })}
+                                    </span>
+                                )}
+                            </li>
+                        ))}
                     </ul>
                 </div>
             ))}
-        </VStack>
+        </div>
     );
 };

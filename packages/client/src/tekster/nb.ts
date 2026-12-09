@@ -183,8 +183,6 @@ export const teksterNb = {
     oppsummeringTittel: 'Se over og send inn meldekort',
     oppsummeringPanelTittel: 'Oppsummering',
     oppsummeringAntallDeltatt: 'Antall dager du deltok på tiltaket',
-    oppsummeringAntallDeltattVerdi: ({ antall, maks }: { antall: number; maks: number }) =>
-        `${antall} av ${maks}`,
     oppsummeringFravær: 'Dager du var borte fra tiltaket i perioden:',
     oppsummeringLønnetArbeid: 'Dager du arbeidet i perioden:',
     oppsummeringUke: ({

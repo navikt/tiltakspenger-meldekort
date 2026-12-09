@@ -187,8 +187,6 @@ export const teksterEn = {
     oppsummeringTittel: 'Review and submit the employment status form',
     oppsummeringPanelTittel: 'Summary',
     oppsummeringAntallDeltatt: 'Number of days you participated in the employment scheme',
-    oppsummeringAntallDeltattVerdi: ({ antall, maks }: { antall: number; maks: number }) =>
-        `${antall} of ${maks}`,
     oppsummeringFravær: 'Days you were absent from the employment scheme in the period:',
     oppsummeringLønnetArbeid: 'Days you worked in the period:',
     oppsummeringUke: ({

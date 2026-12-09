@@ -145,11 +145,7 @@ export const Steg2_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
 
     return (
         <MeldekortStegWrapper periodeUnderStegtittel>
-            <OppsummeringPanel
-                meldekort={meldekortUtfylling}
-                maksAntallDager={brukersMeldekort.maksAntallDager}
-                kanFylleUtHelg={kanFylleUtHelg}
-            />
+            <OppsummeringPanel meldekort={meldekortUtfylling} kanFylleUtHelg={kanFylleUtHelg} />
             <div className={style.bekreftelse}>
                 <BekreftelseCheckbox
                     id={'bekreft'}

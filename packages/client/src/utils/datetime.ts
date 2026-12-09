@@ -50,6 +50,11 @@ export const formatterDatoNumerisk = ({
     return formattert.replace(/^./, (match) => match.toUpperCase());
 };
 
+export const formatterUkedag = (dato: string, locale: TeksterLocale) =>
+    lokalTid(dato, locale)
+        .format('dddd')
+        .replace(/^./, (match) => match.toUpperCase());
+
 export const formatterDatoTid = (datoTid: string, locale: TeksterLocale) => {
     const template = locale === 'en' ? 'D MMMM YYYY [at] H:mm' : 'D[.] MMMM YYYY [kl.] H:mm';
     return lokalTid(datoTid, locale).format(template);
