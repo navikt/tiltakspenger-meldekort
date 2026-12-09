@@ -232,9 +232,8 @@ const hentDemoTilstand = (req: Request): DemoTilstand => {
 
 const lagTilstandForInnvilgelse = (innvilgelse: DemoInnvilgelsesperiode): DemoTilstand => {
     const førsteMeldeperiodeStart = mandagIUkenFor(dayjs(innvilgelse.fraOgMed));
-    const harFlerePerioder = dayjs(innvilgelse.tilOgMed).diff(førsteMeldeperiodeStart, 'day') >= 14;
 
-    const forrige = harFlerePerioder
+    const forrige = innvilgelse.medInnsendtMeldekort
         ? lagMeldekortForPeriode(førsteMeldeperiodeStart, innvilgelse, {
               nummer: 1,
               innsendt: true,
@@ -242,7 +241,7 @@ const lagTilstandForInnvilgelse = (innvilgelse: DemoInnvilgelsesperiode): DemoTi
         : null;
 
     const neste = lagMeldekortForPeriode(
-        harFlerePerioder ? førsteMeldeperiodeStart.add(14, 'day') : førsteMeldeperiodeStart,
+        forrige ? førsteMeldeperiodeStart.add(14, 'day') : førsteMeldeperiodeStart,
         innvilgelse,
         { nummer: 2, innsendt: false },
     );

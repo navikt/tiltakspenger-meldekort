@@ -8,7 +8,11 @@ import {
     Utfylling,
 } from './helpers/utfylling';
 import { MeldekortDagStatus } from '../packages/common/src/typer/MeldekortBruker';
-import { demoInnvilgelseCookieNavn, serialiserDemoInnvilgelse } from '../packages/common/src/demo';
+import {
+    demoInnvilgelseCookieNavn,
+    parseDemoInnvilgelse,
+    serialiserDemoInnvilgelse,
+} from '../packages/common/src/demo';
 
 // Utfylling av mange dager via modalen tar tid, særlig i Safari
 test.describe.configure({ timeout: 60_000 });
@@ -167,5 +171,18 @@ test('demoen lar deg velge antall dager per meldeperiode', async ({ page, contex
     const cookie = (await context.cookies(testsBaseUrl)).find(
         (kandidat) => kandidat.name === demoInnvilgelseCookieNavn,
     );
-    expect(cookie?.value).toMatch(new RegExp(`_${antallDager}$`));
+    expect(parseDemoInnvilgelse(cookie?.value ?? '')?.antallDager).toBe(antallDager);
+});
+
+test('demoen med egen periode gir første meldeperiode til utfylling', async ({ page, context }) => {
+    await context.addCookies([
+        {
+            name: demoInnvilgelseCookieNavn,
+            value: serialiserDemoInnvilgelse({ fraOgMed: '2026-10-12', tilOgMed: '2026-11-08' }),
+            url: testsBaseUrl,
+        },
+    ]);
+    await gåTil(page, '/meldekort_2/fyll-ut');
+
+    await expect(page.getByText(tekst('undertekstUker', { uke1: 42, uke2: 43 }))).toBeVisible();
 });
