@@ -15,23 +15,23 @@
     },
     "dependencies": {
         "@meldekort/common": "workspace:*",
-        "@navikt/nav-dekoratoren-moduler": "4.5.0",
+        "@navikt/nav-dekoratoren-moduler": "4.6.0",
         "@navikt/oasis": "4.2.2",
         "compression": "1.8.2",
         "csp-header": "6.4.0",
         "dayjs": "1.11.23",
-        "dotenv": "18.0.3",
-        "express": "5.2.1",
+        "dotenv": "18.0.10",
+        "express": "5.3.0",
         "http-terminator": "3.2.0",
         "sirv": "3.0.2"
     },
     "devDependencies": {
         "@types/compression": "1.8.1",
         "@types/express": "5.0.6",
-        "concurrently": "10.0.6",
+        "concurrently": "10.1.0",
         "esbuild": "0.28.2",
         "nodemon": "3.1.14",
-        "vite": "8.3.3"
+        "vite": "8.4.1"
     },
     "nodemonConfig": {
         "delay": 500
