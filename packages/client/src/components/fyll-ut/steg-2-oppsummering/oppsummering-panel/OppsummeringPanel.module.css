@@ -1,0 +1,25 @@
+.endre {
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.uker {
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+    border-radius: var(--ax-radius-8);
+    background: var(--ax-bg-accent-soft);
+}
+
+.uke {
+    padding: 1rem 0;
+
+    & + & {
+        border-top: 1px solid var(--ax-border-neutral-subtle);
+    }
+}
+
+.dager {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}

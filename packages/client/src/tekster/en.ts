@@ -14,6 +14,7 @@ export const teksterEn = {
     avbrytEndring: 'Cancel changes',
     avbrytUtfylling: 'Cancel report',
     sendInn: 'Submit',
+    endre: 'Change',
 
     statusIkkeBesvart: 'No report',
     statusDeltatt: 'Participated',
@@ -27,22 +28,21 @@ export const teksterEn = {
     statusIkkeRettTilTiltakspenger: 'Not entitled',
 
     ikkeRett: 'Not entitled',
-    antallDagerVedtak: ({ antall }: { antall: number }) =>
-        `You have been granted benefits for ${days(antall)} in the period. You must fill in ${days(antall)} in the period. You cannot fill in more days than you have been granted.`,
 
     forMangeDagerEnkel: ({ maks }: { maks: number }) =>
         `You have filled in too many days. Go back and remove days so that you have exactly ${days(maks)}.`,
     forFaDagerEnkel: ({ maks }: { maks: number }) =>
         `You have filled in too few days. Go back and add days so that you have exactly ${days(maks)}.`,
     ingenDagerFyltUt: 'You must select at least one day with absence, paid wage or participation.',
-    antallDagerBesvart: ({ antall }: { antall: number }) =>
-        `${antall} day${antall === 1 ? '' : 's'} reported.`,
+    antallTiltaksdager: ({ antall }: { antall: number }) =>
+        `You have ${days(antall)} with employment scheme activities in this period.`,
+    antallDagerRegistrert: ({ antall, maks }: { antall: number; maks: number }) =>
+        `${antall} of ${days(maks)} reported`,
+    forFaDagerBekreftelse:
+        'You have not filled in all the days you are registered with employment scheme activities. Do you want to continue anyway?',
+    forFaDagerBekreftelseFeil: 'You must confirm to continue',
     forMangeDagerBesvart: ({ maks }: { maks: number }) =>
         `Even if you participated on more days, you can only receive benefits for ${days(maks)} in this period. Remove days so that you have filled in exactly ${days(maks)}.`,
-    forFaDagerBesvart: ({ antall, maks }: { antall: number; maks: number }) =>
-        `You have filled in ${days(antall)}, but you must fill in ${days(maks)} in this period. Add days so that you have filled in exactly ${days(maks)}.`,
-    ingenDagerMedFravær:
-        'You must select at least one day with absence, or select that you did not have any absence.',
 
     sideTittel: 'Employment status form for employment scheme benefits',
     forsideGuidePanelLenkeTekst:
@@ -73,23 +73,6 @@ export const teksterEn = {
     undertekstDatoer: ({ fraOgMed, tilOgMed }: { fraOgMed: string; tilOgMed: string }) =>
         `${fraOgMed} to ${tilOgMed}`,
 
-    deltattTittel: 'Attendance',
-    deltattHjelpIngress:
-        'Please select the days you participated in activities as agreed. You should select “participated” if the day was a public holiday and you did not participate because the employment scheme was closed.',
-    deltattUkeHjelp: 'Please select the days you participated in activities.',
-    deltattDagPrefix: 'Participated: ',
-    fraværStegFraværSpørsmål:
-        'Have you been sick or absent for other reasons on any of the days you were supposed to participate in employment scheme activities?',
-    fraværHarHattFraværSvarJa: 'Yes, I have been sick or absent for other reasons',
-    fraværHarHattFraværSvarNei: 'No, I have not been sick or absent for other reasons',
-    fraværSpørsmålIkkeValgt: 'Select an absence option to continue.',
-    fraværTittel: 'Absence',
-    fraværIngress:
-        'If you have not been sick or absent for other reasons this period, please answer “no”. If you have been sick or absent for other reasons for an entire day or part of a day with employment scheme activities, please answer “yes”. Then specify which days you were absent, as well as the type of absence.',
-    fraværHjelpTittel: 'How to specify your absence',
-    fraværHjelpIngress: [
-        'Some types of absence mean you are entitled to employment scheme benefits even if you did not participate. Please select the day(s) you were absent, as well as the type of absence.',
-    ],
     fraværHjelpLesMerSyk: 'When do I select “sick”?',
     fraværHjelpLesMerSykListe: [
         'Please select “sick” if you were too sick to participate in the employment scheme activity. You may be entitled to employment scheme benefits when you are sick. It is therefore very important that you specify this on the form.',
@@ -128,49 +111,94 @@ export const teksterEn = {
         'Please select “other absence” if you are waiting for approval of your absence. You can always change your employment status form later after your Nav counsellor has approved your absence.',
     ],
 
-    fraværUkeHjelp: 'Please select your type of absence',
-
-    fraværPanelRegistrer: 'Select',
-    fraværPanelRegistrerSR: ({ datoTekst }: { datoTekst: string }) =>
-        `${datoTekst} - Select reason for absence`,
-    fraværPanelValgRegistrertSR: ({
+    utfyllingTittel: 'Fill out the employment status form',
+    utfyllingIngress: 'Fill out the employment status form. Select what you did during the period.',
+    utfyllingHjelpLesMer: 'Not sure which option to choose?',
+    utfyllingHjelpLesMerTekst:
+        'Select “participated” for days you participated in the employment scheme as agreed. If you did not participate, select the type of absence you had. If you received pay for work that is part of the employment scheme, select “paid work”. Under each option you will find more information about when to choose it. Contact your counsellor if you are still unsure.',
+    utfyllingStatusIkkeRegistrert: 'Not reported',
+    utfyllingStatusDeltatt: 'Participated',
+    utfyllingStatusLønnetArbeid: 'Paid work',
+    utfyllingPanelVelg: 'Select',
+    utfyllingPanelEndre: 'Change',
+    utfyllingPanelVelgSR: ({ datoTekst }: { datoTekst: string }) =>
+        `${datoTekst} - Select what you did this day`,
+    utfyllingPanelEndreSR: ({
         datoTekst,
         valgtStatusTekst,
     }: {
         datoTekst: string;
         valgtStatusTekst: string;
-    }) => `${datoTekst} - you have selected "${valgtStatusTekst}", click to change.`,
-    fraværModalHeader: 'Reason for absence',
-    fraværModalSykIngress: 'You were too sick to participate in the employment scheme activity.',
-    fraværModalSyktBarnIngress:
-        'You were unable to participate because your child or child carer was sick.',
-    fraværModalSterkeVelferdsgrunnerEllerJobbintervjuIngress:
-        'You have been absent from the programme due to strong welfare reasons or a job interview, and your Nav counsellor has approved the absence.',
-    fraværModalAnnetGodkjentIngress:
-        'You were absent from activities, and Nav has approved this absence.',
-    fraværModalIkkeGodkjentIngress:
-        'You were absent from activities all day or part of the day, and this absence has not been approved by Nav. You are not entitled to employment scheme benefits for this day.',
-    lønnTittel: 'Payment',
-    lønnHjelpLesMerTittel: 'When do I select "received paid wage"?',
-    lønnIngress:
-        'If you are receiving paid wage (not employment scheme benefits) as part of your participation, answer “yes”. Then specify which days you are receiving paid wage for.',
-    lønnHarMottattLønnSpørsmål:
-        'Are you receiving paid wage (not employment scheme benefits) as part of your participation?',
-    lønnHarMottattLønnSvarJa: 'Yes, I am receiving paid wage as part of my participation',
-    lønnHarMottattLønnSvarNei: 'No, I am only receiving employment scheme benefits',
-    lønnSpørsmålIkkeValgt: 'Select an option for paid wage to continue.',
-    lønnUkeHjelp: 'Please select the days you are receiving paid wage for',
-    lønnDagPrefix: 'Receiving paid wage: ',
-    oppsummeringTittel: 'Summary',
-    oppsummeringIngress:
-        'Below is a summary of the information you reported on your employment status form this period. Please make sure it is correct before you submit the form. You can go back and correct any incorrect information.',
+    }) => `${datoTekst} - Change. You have selected “${valgtStatusTekst}”`,
+
+    utfyllingModalTittel: 'Select what you did this day',
+    utfyllingModalIkkeValgt: 'You must select what you did this day.',
+    utfyllingValgDeltatt: 'Participated',
+    utfyllingValgDeltattBeskrivelse:
+        'You participated in the employment scheme as agreed. Remember that self-directed activities that are part of the employment scheme should be reported as participated.',
+    utfyllingValgDeltattLesMer: 'When do I select “participated”?',
+    utfyllingValgDeltattLesMerListe: [
+        'Please select “participated” if you participated in the employment scheme as agreed. This also applies to days when you carried out agreed self-directed activities as part of the employment scheme.',
+    ],
+    utfyllingValgSyk: 'Absence due to own illness',
+    utfyllingValgSykBeskrivelse:
+        'You did not participate in the employment scheme because you were sick.',
+    utfyllingValgSykLesMer: 'When do I select “illness”?',
+    utfyllingValgSyktBarn: 'Sick child or sick child carer',
+    utfyllingValgSyktBarnLesMer: 'When do I select “sick child or sick child carer”?',
+    utfyllingValgAnnetFravær: 'Other absence',
+    utfyllingValgAnnetFraværBeskrivelse:
+        'You were absent for all or part of the day, or did not carry out the agreed activity.',
+    utfyllingValgAnnetFraværLesMer: 'When do I select “other absence”?',
+    utfyllingValgAnnetFraværLesMerListe: [
+        'Please select “other absence” if you were absent for all or part of a day with employment scheme activities.',
+        'Please select “other absence” if you did not carry out the agreed activity or self-directed activity that is part of the employment scheme.',
+        'Please select “other absence” if you worked instead of participating in employment scheme activities. For example: Your agreed employment scheme participation is from 09:00 to 15:00, and you worked from 09:00 to 10:00 instead of participating in employment scheme activities the entire day.',
+        'Please select “other absence” if you took time off/went on holiday outside of the scheduled holiday periods for the employment scheme.',
+        'Please select “other absence” if you are waiting for approval of your absence. You can always change your employment status form later after your Nav counsellor has approved your absence.',
+    ],
+    utfyllingValgLønnetArbeid:
+        'Paid work as part of the employment scheme (not employment scheme benefits)',
+    utfyllingValgLønnetArbeidBeskrivelse:
+        'You have been in paid work for an employer, and the paid employment is part of the employment scheme.',
+    utfyllingValgLønnetArbeidLesMer: 'When do I select “paid work”?',
+    utfyllingValgLønnetArbeidLesMerListe: [
+        'You participate in a follow-up scheme and your counsellor in the scheme follows you up in the paid employment. This means you have paid work as part of the follow-up in your employment scheme.',
+    ],
+    utfyllingValgLønnetArbeidLesMerEksempel: 'Examples:',
+    utfyllingValgLønnetArbeidLesMerEksempelListe: [
+        'You participate in the employment scheme Oppfølging or Arbeid med støtte. The scheme involves attendance, but mostly self-directed activities. You have been given paid work 2 days a week and work both day and evening. Your counsellor in the scheme follows you up in the employment. The work is therefore part of the follow-up in your employment scheme. You are therefore not entitled to employment scheme benefits for the days with paid work, regardless of whether the work is carried out during the day or in the evening.',
+        'You receive ordinary pay for the time you participate in the employment scheme, for example from the employer where you carry out work training.',
+        'You are in vocational education and training and have started paid work as an apprentice. You must select “paid work as part of the employment scheme” on the days you receive apprentice pay.',
+    ],
+    utfyllingValgSterkeVelferdsgrunnerEllerJobbintervju:
+        'Approved absence due to strong welfare reasons or job interview',
+    utfyllingValgSterkeVelferdsgrunnerEllerJobbintervjuBeskrivelse:
+        'You have had absence approved by your counsellor at the Nav office, for example due to a doctor’s appointment, a funeral, illness in your immediate family or a job interview.',
+    utfyllingValgSterkeVelferdsgrunnerEllerJobbintervjuLesMer:
+        'When do I select “strong welfare reasons or job interview”?',
+
+    oppsummeringTittel: 'Review and submit the employment status form',
+    oppsummeringPanelTittel: 'Summary',
+    oppsummeringAntallDeltatt: 'Number of days you participated in the employment scheme',
+    oppsummeringAntallDeltattVerdi: ({ antall, maks }: { antall: number; maks: number }) =>
+        `${antall} of ${maks}`,
+    oppsummeringFravær: 'Days you were absent from the employment scheme in the period:',
+    oppsummeringLønnetArbeid: 'Days you worked in the period:',
+    oppsummeringUke: ({
+        uke,
+        fraOgMed,
+        tilOgMed,
+    }: {
+        uke: number;
+        fraOgMed: string;
+        tilOgMed: string;
+    }) => `Week ${uke} (${fraOgMed} - ${tilOgMed})`,
+    oppsummeringEndreSR: ({ felt }: { felt: string }) =>
+        `Change ${felt.replace(/:$/, '').toLowerCase()}`,
+    oppsummeringBekrefterRiktigeOpplysninger: 'I confirm that I have provided correct information.',
     oppsummeringBekrefter: 'I confirm that the above information is correct.',
     oppsummeringBekrefterFeil: 'You must confirm in order to submit the employment status form',
-    oppsummeringIkkeSendtEnnå: 'You have not yet submitted the form.',
-    oppsummeringIngenDagerMedFravær:
-        'You have answered yes to the question about whether you have been sick or have been absent. You must provide a reason for absence for at least one day or change your answer to "No".',
-    oppsummeringIngenDagerMedLønn:
-        'You have answered yes to the question about whether you have received paid wage, but not selected any days with paid wage. You must select at least one day with paid wage or change your answer to "No".',
     oppsummeringInnsendingFeilet: [
         'Something went wrong when submitting the employment status form. You can try again.',
         'If the problem continues, please contact your counsellor.',

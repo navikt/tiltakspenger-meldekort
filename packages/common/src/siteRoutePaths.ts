@@ -4,9 +4,7 @@ export const siteRoutePaths = {
     forside: '/',
     innsendte: '/innsendte',
     meldekortForKjede: '/innsendte/kjede/:kjedeId',
-    fravær: '/:meldekortId/fraver',
-    lønn: '/:meldekortId/lonn',
-    deltakelse: '/:meldekortId/deltakelse',
+    utfylling: '/:meldekortId/fyll-ut',
     sendInn: '/:meldekortId/send-inn',
     kvittering: '/:meldekortId/kvittering',
     korrigeringMeldekort: '/:meldekortId/korrigering/:rest*/:locale?',
@@ -33,12 +31,8 @@ export const getPath = (siteRoutePath: SiteRoutePath, params?: Record<string, st
 
 export const getPathForMeldekortSteg = (meldekortSteg: MeldekortSteg, meldekortId: string) => {
     switch (meldekortSteg) {
-        case 'fravær':
-            return getPath(siteRoutePaths.fravær, { meldekortId });
-        case 'lønn':
-            return getPath(siteRoutePaths.lønn, { meldekortId });
-        case 'deltatt':
-            return getPath(siteRoutePaths.deltakelse, { meldekortId });
+        case 'utfylling':
+            return getPath(siteRoutePaths.utfylling, { meldekortId });
         case 'oppsummering':
             return getPath(siteRoutePaths.sendInn, { meldekortId });
         case 'kvittering':

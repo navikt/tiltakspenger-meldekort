@@ -36,6 +36,8 @@ export default defineConfig({
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
         screenshot: 'on-first-failure',
+        // Skrur av animasjoner i Aksel, slik at testene som åpner utfyllingsmodalen mange ganger ikke blir trege
+        contextOptions: { reducedMotion: 'reduce' },
     },
 
     /* Configure projects for major browsers */

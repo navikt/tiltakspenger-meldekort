@@ -17,6 +17,10 @@ export type TekstId = keyof TeksterRecord;
 
 export type TekstResolver = (props: any) => string;
 
+export type StatiskTekstId = {
+    [Id in TekstId]: TeksterRecord[Id] extends TekstResolver ? never : Id;
+}[TekstId];
+
 export type TeksterProps<Id extends TekstId> = {
     id: Id;
     resolverProps?: unknown;

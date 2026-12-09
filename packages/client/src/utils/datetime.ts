@@ -37,6 +37,19 @@ export const formatterDato = ({
         : formattert;
 };
 
+export const formatterDatoNumerisk = ({
+    dato,
+    medUkeDag,
+    locale,
+}: {
+    dato: string;
+    medUkeDag?: boolean;
+    locale: TeksterLocale;
+}) => {
+    const formattert = lokalTid(dato, locale).format(`${medUkeDag ? 'dddd ' : ''}DD.MM.YYYY`);
+    return formattert.replace(/^./, (match) => match.toUpperCase());
+};
+
 export const formatterDatoTid = (datoTid: string, locale: TeksterLocale) => {
     const template = locale === 'en' ? 'D MMMM YYYY [at] H:mm' : 'D[.] MMMM YYYY [kl.] H:mm';
     return lokalTid(datoTid, locale).format(template);

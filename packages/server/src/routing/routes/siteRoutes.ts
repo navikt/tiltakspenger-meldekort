@@ -101,7 +101,10 @@ export const setupSiteRoutes = async (router: Router, htmlRenderer: HtmlRenderFu
             : { props: {}, status: 404 };
     });
 
-    routeBuilder.routes(siteRoutePaths.deltakelse, async (req, fetchFraApi) => {
+    const hentMeldekortTilUtfylling: Parameters<typeof routeBuilder.routes>[1] = async (
+        req,
+        fetchFraApi,
+    ) => {
         const { meldekortId } = req.params;
         const meldekortDto = await fetchFraApi(req, `meldekort/${meldekortId}`, 'GET').then(
             (res) => (res?.ok ? (res.json() as Promise<Meldekort>) : null),
@@ -131,100 +134,11 @@ export const setupSiteRoutes = async (router: Router, htmlRenderer: HtmlRenderFu
                   props: {},
                   status: 404,
               };
-    });
+    };
 
-    routeBuilder.routes(siteRoutePaths.fravær, async (req, fetchFraApi) => {
-        const { meldekortId } = req.params;
-        const meldekortDto = await fetchFraApi(req, `meldekort/${meldekortId}`, 'GET').then(
-            (res) => (res?.ok ? (res.json() as Promise<Meldekort>) : null),
-        );
+    routeBuilder.routes(siteRoutePaths.utfylling, hentMeldekortTilUtfylling);
 
-        const meldekortBrukerDto = await fetchFraApi(req, 'bruker', 'GET').then((res) =>
-            res?.ok ? (res.json() as Promise<MeldekortBrukerDTO>) : null,
-        );
-
-        if (!meldekortBrukerDto) {
-            return {
-                props: {},
-                status: 404,
-            };
-        }
-
-        return meldekortDto
-            ? {
-                  props: {
-                      brukersMeldekort: tilMeldekortUtfylling(meldekortDto),
-                      kanFylleUtHelg: meldekortBrukerDto.harSak
-                          ? meldekortBrukerDto.kanSendeInnHelgForMeldekort
-                          : false,
-                  },
-              }
-            : {
-                  props: {},
-                  status: 404,
-              };
-    });
-
-    routeBuilder.routes(siteRoutePaths.lønn, async (req, fetchFraApi) => {
-        const { meldekortId } = req.params;
-        const meldekortDto = await fetchFraApi(req, `meldekort/${meldekortId}`, 'GET').then(
-            (res) => (res?.ok ? (res.json() as Promise<Meldekort>) : null),
-        );
-
-        const meldekortBrukerDto = await fetchFraApi(req, 'bruker', 'GET').then((res) =>
-            res?.ok ? (res.json() as Promise<MeldekortBrukerDTO>) : null,
-        );
-
-        if (!meldekortBrukerDto) {
-            return {
-                props: {},
-                status: 404,
-            };
-        }
-
-        return meldekortDto
-            ? {
-                  props: {
-                      brukersMeldekort: tilMeldekortUtfylling(meldekortDto),
-                      kanFylleUtHelg: meldekortBrukerDto.harSak
-                          ? meldekortBrukerDto.kanSendeInnHelgForMeldekort
-                          : false,
-                  },
-              }
-            : { props: {}, status: 404 };
-    });
-
-    routeBuilder.routes(siteRoutePaths.sendInn, async (req, fetchFraApi) => {
-        const { meldekortId } = req.params;
-        const meldekortDto = await fetchFraApi(req, `meldekort/${meldekortId}`, 'GET').then(
-            (res) => (res?.ok ? (res.json() as Promise<Meldekort>) : null),
-        );
-
-        const meldekortBrukerDto = await fetchFraApi(req, 'bruker', 'GET').then((res) =>
-            res?.ok ? (res.json() as Promise<MeldekortBrukerDTO>) : null,
-        );
-
-        if (!meldekortBrukerDto) {
-            return {
-                props: {},
-                status: 404,
-            };
-        }
-
-        return meldekortDto
-            ? {
-                  props: {
-                      brukersMeldekort: tilMeldekortUtfylling(meldekortDto),
-                      kanFylleUtHelg: meldekortBrukerDto.harSak
-                          ? meldekortBrukerDto.kanSendeInnHelgForMeldekort
-                          : false,
-                  },
-              }
-            : {
-                  props: {},
-                  status: 404,
-              };
-    });
+    routeBuilder.routes(siteRoutePaths.sendInn, hentMeldekortTilUtfylling);
 
     routeBuilder.routes(siteRoutePaths.kvittering, async (req, fetchFraApi) => {
         const { meldekortId } = req.params;

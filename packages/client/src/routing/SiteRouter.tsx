@@ -15,9 +15,7 @@ export const SiteRouter = ({ appContext }: Props) => {
         forside,
         innsendte,
         meldekortForKjede,
-        deltakelse,
-        fravær,
-        lønn,
+        utfylling,
         sendInn,
         kvittering,
         korrigeringMeldekort,
@@ -34,9 +32,7 @@ export const SiteRouter = ({ appContext }: Props) => {
                 <RouteMedLocale appContext={appContext} routeConfig={forside} />
                 <RouteMedLocale appContext={appContext} routeConfig={innsendte} />
                 <RouteMedLocale appContext={appContext} routeConfig={meldekortForKjede} />
-                <RouteMedLocale appContext={appContext} routeConfig={deltakelse} />
-                <RouteMedLocale appContext={appContext} routeConfig={fravær} />
-                <RouteMedLocale appContext={appContext} routeConfig={lønn} />
+                <RouteMedLocale appContext={appContext} routeConfig={utfylling} />
                 <RouteMedLocale appContext={appContext} routeConfig={sendInn} />
                 <RouteMedLocale appContext={appContext} routeConfig={kvittering} />
             </MeldekortUtfyllingProvider>

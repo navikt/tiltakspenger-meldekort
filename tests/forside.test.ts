@@ -20,17 +20,19 @@ test.beforeEach(async ({ page, mockApi }) => {
     await gåTil(page, '/');
 });
 
-test('Viser vedlikeholdsvarsel i stedet for å starte utfylling', async ({ page }) => {
-    await expect(page.getByText(tekst('forsideVedlikeholdTittel'))).toBeVisible();
-    await expect(page.getByText(tekst('forsideVedlikeholdTekst'))).toBeVisible();
-    await expect(knapp(page, 'startUtfylling')).toBeHidden();
-    await expect(checkbox(page, 'forsideBekrefter')).toBeHidden();
-});
+test('Kan navigere til meldekort utfyllingen etter bekreftelse', async ({ page }) => {
+    const startUtfyllingKnapp = knapp(page, 'startUtfylling');
+    const bekreftVarsel = page.getByText(tekst('forsideBekrefterFeil'));
 
-test('Påbegynt utfylling kan fortsatt fullføres', async ({ page }) => {
-    await gåTil(page, `/${meldekort.id}/fraver`);
-    await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fraver`);
-    await expect(knapp(page, 'neste')).toBeVisible();
+    await startUtfyllingKnapp.click();
+    await expect(bekreftVarsel).toBeVisible();
+    await expect(page).toHaveURL(`${testsBaseUrl}/`);
+
+    await checkbox(page, 'forsideBekrefter').click();
+    await expect(bekreftVarsel).toBeHidden();
+
+    await startUtfyllingKnapp.click();
+    await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut`);
 });
 
 test('Skal ikke ha UU-feil', async ({ page }) => {

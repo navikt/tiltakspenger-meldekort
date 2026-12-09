@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import style from './Steg5_Kvittering.module.css';
+import style from './Steg3_Kvittering.module.css';
 import { VStack } from '@navikt/ds-react';
 import { Infokort } from '@components/infokort/Infokort';
 import { InternLenke } from '@components/lenke/InternLenke';
@@ -9,14 +9,14 @@ import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekort
 import { MeldekortStegWrapper } from '@components/fyll-ut/MeldekortStegWrapper';
 import { getPath, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { Meldekort, MeldekortStatus } from '@meldekort/common/typer/MeldekortBruker';
-import useScript from '@components/fyll-ut/steg-5-kvittering/useScript';
+import useScript from '@components/fyll-ut/steg-3-kvittering/useScript';
 import { useSpråk } from '@context/språk/useSpråk';
 
 type SSRProps = {
     brukersMeldekort: Meldekort;
 };
 
-export const Steg5_Kvittering = ({ brukersMeldekort }: SSRProps) => {
+export const Steg3_Kvittering = ({ brukersMeldekort }: SSRProps) => {
     useScript(true); // UX Signals script for brukertesting
     const { meldekortUtfylling, setMeldekortUtfylling, redirectHvisMeldekortErInnsendt } =
         useMeldekortUtfylling();
