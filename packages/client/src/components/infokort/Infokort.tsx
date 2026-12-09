@@ -5,7 +5,7 @@ import {
     InformationSquareIcon,
     XMarkOctagonIcon,
 } from '@navikt/aksel-icons';
-import { ComponentProps, PropsWithChildren, ReactNode } from 'react';
+import { ComponentProps, forwardRef, PropsWithChildren, ReactNode } from 'react';
 
 type InfocardProps = ComponentProps<typeof InfoCard>;
 
@@ -17,31 +17,31 @@ type Props = PropsWithChildren<Omit<InfocardProps, 'icon'> & Partial<InfocardPro
     icon?: ReactNode;
 };
 
-export const Infokort = ({
-    header,
-    variant = 'info',
-    children,
-    icon,
-    className,
-    'data-color': dataColor,
-    ...rest
-}: Props) => {
-    const resolvedIcon = icon ?? Ikoner[variant];
-    const resolvedDataColor = dataColor ?? DataColors[variant];
+// forwardRef er nødvendig fordi prod-bygget bruker preact/compat, som ikke sender ref videre som prop
+export const Infokort = forwardRef<HTMLDivElement, Props>(
+    (
+        { header, variant = 'info', children, icon, className, 'data-color': dataColor, ...rest },
+        ref,
+    ) => {
+        const resolvedIcon = icon ?? Ikoner[variant];
+        const resolvedDataColor = dataColor ?? DataColors[variant];
 
-    return header ? (
-        <InfoCard className={className} data-color={resolvedDataColor} {...rest}>
-            <InfoCard.Header icon={resolvedIcon}>
-                <InfoCard.Title>{header}</InfoCard.Title>
-            </InfoCard.Header>
-            <InfoCard.Content>{children}</InfoCard.Content>
-        </InfoCard>
-    ) : (
-        <InfoCard className={className} data-color={resolvedDataColor} {...rest}>
-            <InfoCard.Message icon={resolvedIcon}>{children}</InfoCard.Message>
-        </InfoCard>
-    );
-};
+        return header ? (
+            <InfoCard className={className} data-color={resolvedDataColor} ref={ref} {...rest}>
+                <InfoCard.Header icon={resolvedIcon}>
+                    <InfoCard.Title>{header}</InfoCard.Title>
+                </InfoCard.Header>
+                <InfoCard.Content>{children}</InfoCard.Content>
+            </InfoCard>
+        ) : (
+            <InfoCard className={className} data-color={resolvedDataColor} ref={ref} {...rest}>
+                <InfoCard.Message icon={resolvedIcon}>{children}</InfoCard.Message>
+            </InfoCard>
+        );
+    },
+);
+
+Infokort.displayName = 'Infokort';
 
 const Ikoner: Record<InfokortVariant, ReactNode> = {
     feil: <XMarkOctagonIcon aria-hidden />,
