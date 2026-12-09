@@ -1,10 +1,10 @@
 import dayjs, { Dayjs } from 'dayjs';
 import 'dayjs/locale/nb.js';
-import weekOfYear from 'dayjs/plugin/weekOfYear.js';
+import isoWeek from 'dayjs/plugin/isoWeek.js';
 import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import { TeksterLocale } from '@meldekort/common/locale';
 
-dayjs.extend(weekOfYear);
+dayjs.extend(isoWeek);
 dayjs.extend(localizedFormat);
 
 type FormatterDatoProps = {
@@ -60,8 +60,9 @@ export const formatterDatoTid = (datoTid: string, locale: TeksterLocale) => {
     return lokalTid(datoTid, locale).format(template);
 };
 
+// ISO-uker, slik som backend (WeekFields for nb-NO)
 export const getUkenummer = (datoTid: string) => {
-    return dayjs(datoTid).week();
+    return dayjs(datoTid).isoWeek();
 };
 
 export const lokalTid = (date: string, locale: TeksterLocale): Dayjs => {

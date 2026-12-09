@@ -4,6 +4,7 @@ import { Infokort } from '@components/infokort/Infokort';
 import { Tekst } from '@components/tekst/Tekst';
 import { useSpråk } from '@context/språk/useSpråk';
 import { førstePåskedagPerÅr } from '@meldekort/common/appConfig';
+import { getUkenummer } from '@utils/datetime';
 import dayjs from 'dayjs';
 
 type Props = {
@@ -71,7 +72,7 @@ const varselPåske: VarselForTidsrom = {
             return false;
         }
 
-        const påskeuke1 = dayjs(easterDate).week();
+        const påskeuke1 = getUkenummer(easterDate);
         const påskeuke2 = påskeuke1 + 1;
 
         return [påskeuke1, påskeuke2].some((påskeuke) => påskeuke === uke1 || påskeuke === uke2);
