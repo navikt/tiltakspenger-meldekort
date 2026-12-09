@@ -16,7 +16,7 @@
         "@navikt/ds-react": "8.24.0",
         "@navikt/nav-dekoratoren-moduler": "4.6.0",
         "dayjs": "1.11.23",
-        "preact": "10.29.8",
+        "preact": "11.2.0",
         "preact-render-to-string": "6.8.3",
         "swr": "2.5.1",
         "wouter": "3.13.0"
