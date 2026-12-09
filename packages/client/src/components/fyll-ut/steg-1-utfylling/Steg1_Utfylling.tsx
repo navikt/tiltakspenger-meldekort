@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { BodyLong, ReadMore, VStack } from '@navikt/ds-react';
+import { BodyLong, VStack } from '@navikt/ds-react';
 import { Infokort } from '@components/infokort/Infokort';
 import { Kalender } from '@components/kalender/Kalender';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
@@ -13,8 +13,8 @@ import { useRouting } from '@routing/useRouting';
 import { getPath, getPathForMeldekortSteg, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { antallDagerValidering } from '@utils/utfyllingValidering';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
-import { useSpråk } from '@context/språk/useSpråk';
 import { UtfyllingModal } from './modal/UtfyllingModal';
+import { UtfyllingHjelp } from './utfylling-hjelp/UtfyllingHjelp';
 
 import style from './Steg1_Utfylling.module.css';
 
@@ -48,7 +48,6 @@ const Utfylling = ({
 }: SSRProps & { meldekortUtfylling: Meldekort }) => {
     const { navigate } = useRouting();
     const { setMeldekortSteg } = useMeldekortUtfylling();
-    const { getTekstForSpråk } = useSpråk();
 
     const varselRef = useRef<HTMLDivElement>(null);
 
@@ -88,9 +87,7 @@ const Utfylling = ({
             <BodyLong spacing>
                 <Tekst id={'utfyllingIngress'} />
             </BodyLong>
-            <ReadMore header={getTekstForSpråk({ id: 'utfyllingHjelpLesMer' })}>
-                <Tekst id={'utfyllingHjelpLesMerTekst'} />
-            </ReadMore>
+            <UtfyllingHjelp />
 
             <Kalender
                 meldekort={meldekortUtfylling}

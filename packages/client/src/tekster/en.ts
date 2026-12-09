@@ -120,8 +120,6 @@ export const teksterEn = {
     utfyllingTittel: 'Fill out the employment status form',
     utfyllingIngress: 'Fill out the employment status form. Select what you did during the period.',
     utfyllingHjelpLesMer: 'Not sure which option to choose?',
-    utfyllingHjelpLesMerTekst:
-        'Select “participated” for days you participated in the employment scheme as agreed. If you did not participate, select the type of absence you had. If you received pay for work that is part of the employment scheme, select “paid work”. Under each option you will find more information about when to choose it. Contact your counsellor if you are still unsure.',
     utfyllingStatusIkkeRegistrert: 'Not reported',
     utfyllingStatusDeltatt: 'Participated',
     utfyllingStatusLønnetArbeid: 'Paid work',

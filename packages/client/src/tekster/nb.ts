@@ -118,8 +118,6 @@ export const teksterNb = {
     utfyllingTittel: 'Fyll ut meldekort',
     utfyllingIngress: 'Fyll ut meldekortet. Velg hva du har gjort i perioden.',
     utfyllingHjelpLesMer: 'Er du usikker på hvilket valg du skal velge?',
-    utfyllingHjelpLesMerTekst:
-        'Velg «deltatt» for dager du deltok i tiltaket som avtalt. Hvis du ikke deltok, velger du hvilken type fravær du hadde. Hvis du fikk lønn for arbeid som er en del av tiltaket, velger du «lønnet arbeid». Under hvert valg finner du mer informasjon om når du skal velge det. Ta kontakt med veilederen din hvis du fortsatt er usikker.',
     utfyllingStatusIkkeRegistrert: 'Ikke registrert',
     utfyllingStatusDeltatt: 'Deltatt',
     utfyllingStatusLønnetArbeid: 'Lønnet arbeid',
@@ -155,7 +153,7 @@ export const teksterNb = {
     utfyllingValgAnnetFraværLesMer: 'Når skal jeg velge «annet fravær»?',
     utfyllingValgAnnetFraværLesMerListe: [
         'Du skal velge «annet fravær» hvis du har vært fraværende hele eller deler av den aktuelle tiltaksdagen.',
-        'Du skal velge «annet fravær» hvis du ikke har gjennomført avtalt aktivitet eller egenaktivitet som er en del av tiltaket.',
+        'Du skal føre «annet fravær» hvis du ikke har gjennomført avtalt aktivitet eller egenaktivitet som er en del av tiltaket.',
         'Du skal velge «annet fravær» hvis du har arbeidet i stedet for å delta på tiltaket. For eksempel: Du har avtalt tiltakstid 09-15 og arbeidet fra 09-10 i stedet for å delta hele den avtalte tiden på tiltaket.',
         'Du skal velge «annet fravær» hvis du har hatt fri/ferie utenom planlagt ferieperiode for tiltaket.',
         'Du skal velge «annet fravær» hvis du venter på godkjenning av fravær. Du kan endre meldekortet senere når fraværet er godkjent av Nav-veilederen din.',
