@@ -7,6 +7,8 @@ export interface MeldekortUtfyltDTO {
     id: string;
     dager: MeldekortDag[];
     locale: Nullable<string>;
+    // Hvilken utfyllingsflyt meldekortet ble fylt ut i. Backend bruker dette til å velge riktig brev-versjon.
+    flyt: 'V2';
 }
 
 /**

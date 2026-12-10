@@ -106,7 +106,11 @@ export const Steg2_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
     const sendInn = () => {
         setMeldekortSteg('kvittering');
         apiClient.callApi({
-            body: { ...meldekortUtfylling, locale: valgtSpråk } satisfies MeldekortUtfyltDTO,
+            body: {
+                ...meldekortUtfylling,
+                locale: valgtSpråk,
+                flyt: 'V2',
+            } satisfies MeldekortUtfyltDTO,
             onSuccess: () => {
                 navigate(getPathForMeldekortSteg('kvittering', meldekortUtfylling.id));
             },

@@ -47,7 +47,7 @@ export const OppsummeringPanel = ({ meldekort, kanFylleUtHelg }: Props) => {
             <FormSummary.Answers>
                 {deltattUker.length > 0 && (
                     <FormSummary.Answer>
-                        <Label tekstId={'oppsummeringAntallDeltatt'} meldekortId={meldekort.id} />
+                        <Label tekstId={'oppsummeringDeltatt'} meldekortId={meldekort.id} />
                         <FormSummary.Value>
                             <DagerPerUke uker={deltattUker} />
                         </FormSummary.Value>

@@ -182,6 +182,7 @@ test.describe('Meldekort steg', () => {
         const innsendt = await sendInn(page);
 
         forventAntallDager(innsendt, { deltatt: 10, fravær: 0, lønn: 0, ikkeBesvart: 4 });
+        expect(innsendt.flyt).toBe('V2');
         await axeTestUtenDekoratøren(page, 'Kvittering etter innsending');
     });
 

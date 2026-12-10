@@ -77,22 +77,18 @@ export const teksterNb = {
     undertekstDatoer: ({ fraOgMed, tilOgMed }: { fraOgMed: string; tilOgMed: string }) =>
         `${fraOgMed} til ${tilOgMed}`,
 
-    fraværHjelpLesMerSyk: 'Når skal du velge «syk»?',
     fraværHjelpLesMerSykListe: [
         'Du skal velge «syk» hvis du har vært for syk til å kunne delta på tiltaksdagen. Du kan ha rett til tiltakspenger når du er syk. Det er derfor viktig at du melder om dette.',
         'Du får utbetalt full stønad de 3 første dagene du er syk. Er du syk mer enn 3 dager, får du utbetalt 75 prosent av full stønad resten av arbeidsgiverperioden. En arbeidsgiverperiode er på til sammen 16 virkedager.',
         'Du må ha sykmelding for å ha rett til tiltakspenger i mer enn 3 dager.',
     ],
 
-    fraværHjelpLesMerSyktBarn: 'Når skal du velge «sykt barn eller barnepasser»?',
     fraværHjelpLesMerSyktBarnListe: [
         'Du skal velge «sykt barn eller syk barnepasser» hvis du ikke kunne delta på tiltaksdagen fordi barnet ditt eller barnets barnepasser var syk.',
         'Det er de samme reglene som gjelder for sykt barn/barnepasser som ved egen sykdom. Det vil si at du har rett til full utbetaling de tre første dagene og 75 prosent resten av arbeidsgiverperioden.',
         'Du må sende legeerklæring for barnet ditt eller bekreftelse fra barnepasseren fra dag 4 for å ha rett til tiltakspenger i mer enn 3 dager.',
     ],
 
-    fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervju:
-        'Når skal du velge «sterke velferdsgrunner eller jobbintervju»?',
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeStart: [
         'Du skal velge dette alternativet hvis Nav har godkjent at du har fravær fra tiltaket denne dagen på grunn av:',
     ],
@@ -106,7 +102,6 @@ export const teksterNb = {
         'Det er kun Nav-veilederen din som kan godkjenne fraværet, ikke tiltaksarrangøren.',
     ],
 
-    fraværHjelpLesMerFraværAnnet: 'Når skal du velge «annet fravær»?',
     fraværHjelpLesMerFraværAnnetListe: [
         'Du skal velge «annet fravær» hvis du har vært fraværende hele eller deler av den aktuelle tiltaksdagen.',
         'Du skal velge «annet fravær» hvis du ikke møter opp til avtalt tiltak eller aktivitet, eller ikke gjennomfører andre aktiviteter som er avtalt med Nav.',
@@ -180,7 +175,7 @@ export const teksterNb = {
 
     oppsummeringTittel: 'Se over og send inn meldekort',
     oppsummeringPanelTittel: 'Oppsummering',
-    oppsummeringAntallDeltatt: 'Dager du deltok på tiltaket:',
+    oppsummeringDeltatt: 'Dager du deltok på tiltaket:',
     oppsummeringFravær: 'Dager du var borte fra tiltaket i perioden:',
     oppsummeringLønnetArbeid: 'Dager med lønnet arbeid som en del av tiltaket:',
     oppsummeringUke: ({

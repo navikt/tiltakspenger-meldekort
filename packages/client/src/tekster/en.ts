@@ -79,22 +79,18 @@ export const teksterEn = {
     undertekstDatoer: ({ fraOgMed, tilOgMed }: { fraOgMed: string; tilOgMed: string }) =>
         `${fraOgMed} to ${tilOgMed}`,
 
-    fraværHjelpLesMerSyk: 'When do I select “sick”?',
     fraværHjelpLesMerSykListe: [
         'Please select “sick” if you were too sick to participate in the employment scheme activity. You may be entitled to employment scheme benefits when you are sick. It is therefore very important that you specify this on the form.',
         'You will be paid the full benefit for the first 3 days you are sick. If you are sick more than 3 days, you will receive 75 percent of the full benefit payment for the rest of the employer liability period. An employer liability period is a total of 16 business days.',
         'You need a medical certificate in order to be entitled to employment scheme benefits beyond 3 days.',
     ],
 
-    fraværHjelpLesMerSyktBarn: 'When do I select “sick child or child carer”?',
     fraværHjelpLesMerSyktBarnListe: [
         'Please select “Sick child or child carer” if you were unable to participate because your child or your child carer was sick.',
         'The same rules apply when your child or child carer is sick as when you are sick. This means you are entitled to full payment for the first three days and then 75 percent for the rest of the employer liability period.',
         'You must submit a medical certificate for your child or a certificate from your child carer from day 4 in order to be entitled to employment scheme benefits beyond 3 days.',
     ],
 
-    fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervju:
-        'When should you choose “strong welfare reasons or job interview”?',
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeStart: [
         'You should choose this option if Nav has approved your absence from the programme on this day due to:',
     ],
@@ -108,7 +104,6 @@ export const teksterEn = {
         'Only your Nav counsellor can approve the absence — not the programme provider.',
     ],
 
-    fraværHjelpLesMerFraværAnnet: 'When do I select “other absence”?',
     fraværHjelpLesMerFraværAnnetListe: [
         'Please select “other absence” if you were absent for all or part of a day with employment scheme activities.',
         'Please select “other absence” if you do not attend the agreed programme or activity, or if you do not participate in other activities that have been agreed with Nav.',
@@ -184,7 +179,7 @@ export const teksterEn = {
 
     oppsummeringTittel: 'Review and submit the employment status form',
     oppsummeringPanelTittel: 'Summary',
-    oppsummeringAntallDeltatt: 'Days you participated in the employment scheme:',
+    oppsummeringDeltatt: 'Days you participated in the employment scheme:',
     oppsummeringFravær: 'Days you were absent from the employment scheme in the period:',
     oppsummeringLønnetArbeid: 'Days with paid work as part of the employment scheme:',
     oppsummeringUke: ({
