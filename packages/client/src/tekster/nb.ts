@@ -36,7 +36,7 @@ export const teksterNb = {
     forFaDagerTittel: 'Du må svare for alle dagene',
     forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
         `Du har rett til tiltakspenger for ${dager(maks)} i disse to ukene, men har bare svart for ${antall}. Svar for ${dager(maks - antall)} til, så kan du sende inn meldekortet.`,
-    ingenDagerFyltUt: 'Du må fylle ut minst én dag med fravær, lønn eller deltagelse.',
+    ingenDagerFyltUt: 'Du må fylle ut minst én dag med fravær, lønn eller deltakelse.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `Du har ${antall} tiltaksdag${antall === 1 ? '' : 'er'} i denne perioden.`,
     antallDagerRegistrert: ({ antall, maks }: { antall: number; maks: number }) =>
@@ -53,7 +53,7 @@ export const teksterNb = {
     forsideRiktigeOpplysningerTekst: 'Det er viktig at du gir oss riktige opplysninger.',
     forsideRiktigeOpplysningerLenke: 'Les mer om viktigheten av å gi riktige opplysninger.',
     forsideGuidePanelLenkeTekst:
-        'Ta kontakt med Nav hvis du er usikker på hvordan du skal fylle inn meldekortet.',
+        'Ta kontakt med Nav hvis du er usikker på hvordan du skal fylle ut meldekortet.',
     forsideIngress: [
         'For å få utbetalt tiltakspenger må du som deltar på tiltak hos Nav, sende meldekort hver 14. dag. Vi bruker informasjonen til å regne ut hvor mye du skal ha utbetalt i tiltakspenger. Utbetalingen skjer normalt automatisk.',
         'Vi deler informasjon fra meldekortet med andre systemer i Nav fordi informasjonen har betydning for oppfølgingen du får av Nav.',
@@ -77,14 +77,14 @@ export const teksterNb = {
     undertekstDatoer: ({ fraOgMed, tilOgMed }: { fraOgMed: string; tilOgMed: string }) =>
         `${fraOgMed} til ${tilOgMed}`,
 
-    fraværHjelpLesMerSyk: 'Når skal du velge "syk"?',
+    fraværHjelpLesMerSyk: 'Når skal du velge «syk»?',
     fraværHjelpLesMerSykListe: [
         'Du skal velge «syk» hvis du har vært for syk til å kunne delta på tiltaksdagen. Du kan ha rett til tiltakspenger når du er syk. Det er derfor viktig at du melder om dette.',
         'Du får utbetalt full stønad de 3 første dagene du er syk. Er du syk mer enn 3 dager, får du utbetalt 75 prosent av full stønad resten av arbeidsgiverperioden. En arbeidsgiverperiode er på til sammen 16 virkedager.',
         'Du må ha sykmelding for å ha rett til tiltakspenger i mer enn 3 dager.',
     ],
 
-    fraværHjelpLesMerSyktBarn: 'Når skal du velge "sykt barn eller barnepasser"?',
+    fraværHjelpLesMerSyktBarn: 'Når skal du velge «sykt barn eller barnepasser»?',
     fraværHjelpLesMerSyktBarnListe: [
         'Du skal velge «sykt barn eller syk barnepasser» hvis du ikke kunne delta på tiltaksdagen fordi barnet ditt eller barnets barnepasser var syk.',
         'Det er de samme reglene som gjelder for sykt barn/barnepasser som ved egen sykdom. Det vil si at du har rett til full utbetaling de tre første dagene og 75 prosent resten av arbeidsgiverperioden.',
@@ -92,7 +92,7 @@ export const teksterNb = {
     ],
 
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervju:
-        'Når skal du velge "sterke velferdsgrunner eller jobbintervju"?',
+        'Når skal du velge «sterke velferdsgrunner eller jobbintervju»?',
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeStart: [
         'Du skal velge dette alternativet hvis Nav har godkjent at du har fravær fra tiltaket denne dagen på grunn av:',
     ],
@@ -106,18 +106,18 @@ export const teksterNb = {
         'Det er kun Nav-veilederen din som kan godkjenne fraværet, ikke tiltaksarrangøren.',
     ],
 
-    fraværHjelpLesMerFraværAnnet: 'Når skal du velge "annet fravær"?',
+    fraværHjelpLesMerFraværAnnet: 'Når skal du velge «annet fravær»?',
     fraværHjelpLesMerFraværAnnetListe: [
         'Du skal velge «annet fravær» hvis du har vært fraværende hele eller deler av den aktuelle tiltaksdagen.',
         'Du skal velge «annet fravær» hvis du ikke møter opp til avtalt tiltak eller aktivitet, eller ikke gjennomfører andre aktiviteter som er avtalt med Nav.',
-        'Du skal velge «annet fravær» hvis du har arbeidet i stedet for å delta på tiltaket. For eksempel: Du har avtalt tiltakstid 09-15 og arbeidet fra 09-10 i stedet for å delta hele den avtalte tiden på tiltaket.',
+        'Du skal velge «annet fravær» hvis du har arbeidet i stedet for å delta på tiltaket. For eksempel: Du har avtalt tiltakstid 09–15 og arbeidet fra 09–10 i stedet for å delta hele den avtalte tiden på tiltaket.',
         'Du skal velge «annet fravær» hvis du har hatt fri/ferie utenom planlagt ferieperiode for tiltaket.',
         'Du skal velge «annet fravær» hvis du venter på godkjenning av fravær. Du kan endre meldekortet senere når fraværet er godkjent av Nav-veilederen din.',
     ],
 
     utfyllingTittel: 'Fyll ut meldekort',
     utfyllingIngress: 'Fyll ut meldekortet. Velg hva du har gjort i perioden.',
-    utfyllingHjelpLesMer: 'Er du usikker på hvilket valg du skal velge?',
+    utfyllingHjelpLesMer: 'Er du usikker på hva du skal velge?',
     utfyllingStatusIkkeRegistrert: 'Ikke registrert',
     utfyllingStatusDeltatt: 'Deltatt',
     utfyllingStatusLønnetArbeid: 'Lønnet arbeid',
@@ -154,7 +154,7 @@ export const teksterNb = {
     utfyllingValgAnnetFraværLesMerListe: [
         'Du skal velge «annet fravær» hvis du har vært fraværende hele eller deler av den aktuelle tiltaksdagen.',
         'Du skal føre «annet fravær» hvis du ikke har gjennomført avtalt aktivitet eller egenaktivitet som er en del av tiltaket.',
-        'Du skal velge «annet fravær» hvis du har arbeidet i stedet for å delta på tiltaket. For eksempel: Du har avtalt tiltakstid 09-15 og arbeidet fra 09-10 i stedet for å delta hele den avtalte tiden på tiltaket.',
+        'Du skal velge «annet fravær» hvis du har arbeidet i stedet for å delta på tiltaket. For eksempel: Du har avtalt tiltakstid 09–15 og arbeidet fra 09–10 i stedet for å delta hele den avtalte tiden på tiltaket.',
         'Du skal velge «annet fravær» hvis du har hatt fri/ferie utenom planlagt ferieperiode for tiltaket.',
         'Du skal velge «annet fravær» hvis du venter på godkjenning av fravær. Du kan endre meldekortet senere når fraværet er godkjent av Nav-veilederen din.',
     ],
@@ -165,9 +165,9 @@ export const teksterNb = {
     utfyllingValgLønnetArbeidLesMerListe: [
         'Du deltar i et oppfølgingstiltak og veileder i tiltaket følger deg opp i det lønnede arbeidsforholdet. Du har dermed lønnet arbeid som en del av oppfølgingen i tiltaket ditt.',
     ],
-    utfyllingValgLønnetArbeidLesMerEksempel: 'Eksempel:',
+    utfyllingValgLønnetArbeidLesMerEksempel: 'Eksempler:',
     utfyllingValgLønnetArbeidLesMerEksempelListe: [
-        'Du deltar i tiltaket Oppfølging eller Arbeid med støtte. Tiltaket innebærer oppmøte, men mest egenaktivitet. Du har fått lønnet arbeid 2 dager i uken og arbeider både dag og kveld. Veileder i tiltaket følger deg opp i arbeidsforholdet. Arbeidet er dermed en del av oppfølgingen i tiltaket ditt. Du har derfor ikke rett på tiltakspenger for dagene med lønnet arbeid, uavhengig av om arbeidet gjennomføres på dagtid eller kveldstid.',
+        'Du deltar i tiltaket Oppfølging eller Arbeid med støtte. Tiltaket innebærer oppmøte, men mest egenaktivitet. Du har fått lønnet arbeid 2 dager i uken og arbeider både dag og kveld. Veileder i tiltaket følger deg opp i arbeidsforholdet. Arbeidet er dermed en del av oppfølgingen i tiltaket ditt. Du har derfor ikke rett til tiltakspenger for dagene med lønnet arbeid, uavhengig av om arbeidet gjennomføres på dagtid eller kveldstid.',
         'Du får ordinær lønn for tiden du deltar i tiltaket, for eksempel fra arbeidsgiveren der du gjennomfører arbeidstrening.',
         'Du er i fag- og yrkesopplæring og har startet i lønnet arbeid som lærling. Du må velge «lønnet arbeid som en del av tiltaket» de dagene du mottar lærlinglønn.',
     ],
@@ -180,9 +180,9 @@ export const teksterNb = {
 
     oppsummeringTittel: 'Se over og send inn meldekort',
     oppsummeringPanelTittel: 'Oppsummering',
-    oppsummeringAntallDeltatt: 'Antall dager du deltok på tiltaket',
+    oppsummeringAntallDeltatt: 'Dager du deltok på tiltaket:',
     oppsummeringFravær: 'Dager du var borte fra tiltaket i perioden:',
-    oppsummeringLønnetArbeid: 'Dager du arbeidet i perioden:',
+    oppsummeringLønnetArbeid: 'Dager med lønnet arbeid som en del av tiltaket:',
     oppsummeringUke: ({
         uke,
         fraOgMed,
@@ -231,14 +231,14 @@ export const teksterNb = {
     kvittering: [
         'Meldekortet ble sendt inn til Nav.',
         'Utbetalingen vil normalt bli behandlet automatisk, og du vil få pengene innen tre virkedager.',
-        'Hvis du har fravær som skal godkjennes av Nav eller vi trenger dokumentasjon fra deg, kan utbetalingen bli behandlet manuelt av en saksbehandler, og det kan det ta litt lengre tid før du får pengene.',
+        'Hvis du har fravær som skal godkjennes av Nav eller vi trenger dokumentasjon fra deg, kan utbetalingen bli behandlet manuelt av en saksbehandler, og da kan det ta litt lengre tid før du får pengene.',
     ],
 
     tilbakeTilOversiktForNyKorrigering: 'Gå tilbake til oversikten for å starte en ny korrigering',
 
     // Innsendte
     innsendteTittel: 'Innsendte meldekort',
-    innsendteHeading: 'Her er alle innsendte meldekortene dine',
+    innsendteHeading: 'Her er alle de innsendte meldekortene dine',
     ingenInnsendteMeldekort: 'Du har ingen innsendte meldekort',
     innsendteTilbake: 'Tilbake til startsiden for meldekort',
     alleInnsendt: ({ dato }: { dato: string }) => `Innsendt ${dato}`,
@@ -256,7 +256,7 @@ export const teksterNb = {
     }) => `Meldekort uke ${uke1} - ${uke2} (${fraOgMed} - ${tilOgMed})`,
     endreMeldekort: 'Endre meldekort',
     tidligereMeldekortForPeriode:
-        'Se tidligere meldekort som har blitt sendt inn for samme perioden',
+        'Se tidligere meldekort som har blitt sendt inn for samme periode',
 
     //InnsendteMeldekortForKjede
     meldekortForKjedeHeaderUndertekst: (args: { periode: Periode }) =>
@@ -274,7 +274,7 @@ export const teksterNb = {
     alleArenaLenke: 'gamle løsningen for meldekort',
     korrigeringLønnHeader: 'Når skal jeg velge mottatt lønn?',
     korrigeringLønnBeskrivelse:
-        'Hvis du får lønn (ikke tiltakspenger) som en del av tiltaket ditt velger du "Lønn".',
+        'Hvis du får lønn (ikke tiltakspenger) som en del av tiltaket ditt velger du «Lønn».',
     korrigeringSykdomHeader: 'Når skal jeg velge sykdom?',
     korrigeringFraværHeader: 'Når skal jeg velge fravær?',
     korrigeringTittel: 'Endre meldekort',

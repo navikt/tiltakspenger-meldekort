@@ -184,9 +184,9 @@ export const teksterEn = {
 
     oppsummeringTittel: 'Review and submit the employment status form',
     oppsummeringPanelTittel: 'Summary',
-    oppsummeringAntallDeltatt: 'Number of days you participated in the employment scheme',
+    oppsummeringAntallDeltatt: 'Days you participated in the employment scheme:',
     oppsummeringFravær: 'Days you were absent from the employment scheme in the period:',
-    oppsummeringLønnetArbeid: 'Days you worked in the period:',
+    oppsummeringLønnetArbeid: 'Days with paid work as part of the employment scheme:',
     oppsummeringUke: ({
         uke,
         fraOgMed,
@@ -277,12 +277,12 @@ export const teksterEn = {
         'If you received employment scheme benefits for periods earlier than the ones shown here, you can find those employment status forms in ',
     alleHarArenaMeldekort: 'Employment status forms for previous periods can be found in ',
     alleArenaLenke: 'the previous (old) solution',
-    korrigeringLønnHeader: 'When do I select "received paid wage"?',
+    korrigeringLønnHeader: 'When do I select “received paid wage”?',
     korrigeringLønnBeskrivelse:
-        'If you receive paid wage (not employment scheme benefits) as part of your programme, choose "Received paid wage".',
+        'If you receive paid wage (not employment scheme benefits) as part of your programme, choose “Received paid wage”.',
     korrigeringSykdomHeader: 'When do I select “sick”?',
     korrigeringFraværHeader: 'When do I select absence?',
-    korrigeringTittel: 'Edit employment status form ',
+    korrigeringTittel: 'Edit employment status form',
     korrigeringBeskrivelseIngress: 'How to edit your employment status form',
     korrigeringBeskrivelse:
         'Below, you can see what you previously registered in the employment status form. Update the selections on the days where the information is incorrect. After you submit the changes, they will be processed before any adjustments are made to your payment.',
@@ -322,10 +322,10 @@ export const teksterEn = {
         'As a general rule, training schemes do not give the right to employment scheme benefits during the summer holidays. You must tick other absence, unless the scheme has lasted for more than one school year and ',
     sommerferieInfoListe: [
         'you are unable to work for health reasons, or',
-        'you are not entitled to holiday paid wage',
+        'you are not entitled to holiday pay',
     ],
     sommerferieInfoLesMer:
         'Other schemes may give the right to employment scheme benefits if the organiser has a joint holiday period. In that case, you must tick participated. Read more at ',
-    sommerferieInfoLenkeTekst: 'Holiday and holiday paid wage',
+    sommerferieInfoLenkeTekst: 'Holiday and holiday pay',
     sommerferieInfoLenkeUrl: 'https://www.nav.no/feriepenger/en#employment-scheme-benefit',
 } as const satisfies TeksterRecord;
