@@ -1,7 +1,7 @@
 import { MeldekortBrukerMedSak } from '@meldekort/common/typer/meldekort-bruker';
 import { TekstSegmenter } from '@components/tekst/TekstSegmenter';
 import { IkkeKlarTilUtfylling } from '@components/forside/ikke-klar-til-utfylling/IkkeKlarTilUtfylling';
-import { TilUtfylling } from '@components/forside/til-utfylling/TilUtfylling';
+import { VedlikeholdVarsel } from '@components/forside/vedlikehold/VedlikeholdVarsel';
 import { InternLenke } from '@components/lenke/InternLenke';
 import { getPath, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { Tekst } from '@components/tekst/Tekst';
@@ -31,7 +31,7 @@ export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
             <TekstSegmenter id={'forsideIngress'} spacing={true} />
 
             {nesteMeldekort?.status === MeldekortStatus.KAN_UTFYLLES ? (
-                <TilUtfylling nesteMeldekort={nesteMeldekort} />
+                <VedlikeholdVarsel />
             ) : (
                 <IkkeKlarTilUtfylling meldekortBruker={meldekortBruker} />
             )}

@@ -54,6 +54,9 @@ export const teksterEn = {
     forsideBekrefter:
         'I confirm that I will fill out the employment status form correctly, to the best of my ability',
     forsideBekrefterFeil: 'You must confirm to proceed',
+    forsideVedlikeholdTittel: 'The employment status form is down for technical maintenance',
+    forsideVedlikeholdTekst:
+        'You cannot fill out the employment status form right now. Please try again shortly.',
     forsideSeOgEndre: 'See previous employment status form(s).',
     forsideIngenMeldekortSoknadUnderBehandling:
         'You have not received any employment status forms yet because Nav has not finished processing your application. ',
