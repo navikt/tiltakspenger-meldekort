@@ -1,5 +1,6 @@
-import { Button, Dialog, Radio, RadioGroup } from '@navikt/ds-react';
-import { FormEvent, Fragment, useEffect, useId, useState } from 'react';
+import { Button, Dialog } from '@navikt/ds-react';
+import { RadioCard, RadioCardGroup } from '@navikt/ds-react/PREVIEW';
+import { FormEvent, useEffect, useId, useState } from 'react';
 import { Tekst } from '@components/tekst/Tekst';
 import { formatterDato } from '@utils/datetime';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
@@ -69,7 +70,7 @@ export const UtfyllingModal = () => {
                 </Dialog.Header>
                 <Dialog.Body>
                     <form id={skjemaId} onSubmit={lagre}>
-                        <RadioGroup
+                        <RadioCardGroup
                             value={valgtStatus ?? ''}
                             legend={
                                 valgtMeldekortDag
@@ -88,8 +89,8 @@ export const UtfyllingModal = () => {
                             }}
                         >
                             {utfyllingValg.map((valg) => (
-                                <Fragment key={valg.status}>
-                                    <Radio
+                                <div key={valg.status} className={style.valg}>
+                                    <RadioCard
                                         value={valg.status}
                                         description={
                                             valg.beskrivelseId &&
@@ -97,11 +98,11 @@ export const UtfyllingModal = () => {
                                         }
                                     >
                                         {getTekstForSpråk({ id: valg.tekstId })}
-                                    </Radio>
+                                    </RadioCard>
                                     <UtfyllingValgLesMer valg={valg} />
-                                </Fragment>
+                                </div>
                             ))}
-                        </RadioGroup>
+                        </RadioCardGroup>
                     </form>
                 </Dialog.Body>
                 <Dialog.Footer>
