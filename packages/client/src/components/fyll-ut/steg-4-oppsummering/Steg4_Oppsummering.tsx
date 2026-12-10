@@ -312,6 +312,7 @@ export const Steg4_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
                 }}
                 nesteButtonTekst={'sendInn'}
                 nesteButtonIcon={<PaperplaneIcon fontSize="1.5rem" aria-hidden />}
+                nesteButtonLoading={apiClient.apiStatus === 'loading'}
                 onForrigeClick={() => {
                     navigate(getPathForMeldekortSteg('deltatt', meldekortUtfylling.id));
                 }}

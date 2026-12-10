@@ -10,6 +10,7 @@ type Props = {
     onNesteClick: () => boolean;
     nesteButtonTekst?: TekstId;
     nesteButtonIcon?: React.ReactNode;
+    nesteButtonLoading?: boolean;
     onForrigeClick: () => void;
     onAvbrytClick: () => void;
 };
@@ -18,6 +19,7 @@ export const MeldekortStegButtons = ({
     onNesteClick,
     nesteButtonTekst = 'neste',
     nesteButtonIcon = <ArrowRightIcon fontSize="1.5rem" aria-hidden />,
+    nesteButtonLoading,
     onForrigeClick,
     onAvbrytClick,
 }: Props) => {
@@ -43,6 +45,7 @@ export const MeldekortStegButtons = ({
                         onClick={onNesteClick}
                         icon={nesteButtonIcon}
                         iconPosition={'right'}
+                        loading={nesteButtonLoading}
                     >
                         <Tekst id={nesteButtonTekst} />
                     </FlashingButton>
