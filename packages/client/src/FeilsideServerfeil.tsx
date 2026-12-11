@@ -31,7 +31,7 @@ export const FeilsideServerfeil = () => {
                             Something went wrong
                         </Heading>
                         <BodyShort spacing>
-                            Unfortunately, an error has occurred on our part. We are working on the
+                            Unfortunately, an error occurred on our side. We are working on the
                             issue. You can try reloading the page, or log out and try again later.
                         </BodyShort>
                         <BodyShort>
