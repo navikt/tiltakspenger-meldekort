@@ -5,6 +5,7 @@ import { Tekst } from '@components/tekst/Tekst';
 import { EksternLenke } from '@components/lenke/EksternLenke';
 import { useRouting } from '@routing/useRouting';
 import { getPathForMeldekortSteg } from '@meldekort/common/siteRoutePaths';
+import { addLocaleSuffix } from '@meldekort/common/urls';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
 import { useSpråk } from '@context/språk/useSpråk';
@@ -19,7 +20,7 @@ type Props = {
 
 export const TilUtfylling = ({ nesteMeldekort }: Props) => {
     const { setMeldekortSteg, setMeldekortUtfylling } = useMeldekortUtfylling();
-    const { getTekstForSpråk } = useSpråk();
+    const { valgtSpråk, getTekstForSpråk } = useSpråk();
     const { navigate } = useRouting();
 
     useEffect(() => {
@@ -36,7 +37,7 @@ export const TilUtfylling = ({ nesteMeldekort }: Props) => {
                 <BodyLong>
                     <Tekst id={'forsideRiktigeOpplysningerTekst'} />
                 </BodyLong>
-                <EksternLenke href={riktigeOpplysningerUrl}>
+                <EksternLenke href={addLocaleSuffix(riktigeOpplysningerUrl, valgtSpråk)}>
                     {getTekstForSpråk({ id: 'forsideRiktigeOpplysningerLenke' })}
                 </EksternLenke>
             </div>
