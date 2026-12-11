@@ -11,8 +11,8 @@ type Props = {
     nesteButtonTekst?: TekstId;
     nesteButtonIcon?: React.ReactNode;
     nesteButtonLoading?: boolean;
-    onForrigeClick: () => void;
-    onAvbrytClick: () => void;
+    onForrigeClick?: () => void;
+    onAvbrytClick?: () => void;
 };
 
 export const MeldekortStegButtons = ({
@@ -25,15 +25,8 @@ export const MeldekortStegButtons = ({
 }: Props) => {
     return (
         <div>
-            <div
-                style={{
-                    flexDirection: 'row',
-                    display: 'flex',
-                    gap: '1rem',
-                    marginBottom: '0.5rem',
-                }}
-            >
-                <div className={style.knapper}>
+            <div className={style.knapper}>
+                {onForrigeClick && (
                     <Button
                         variant={'secondary'}
                         onClick={onForrigeClick}
@@ -41,19 +34,21 @@ export const MeldekortStegButtons = ({
                     >
                         <Tekst id={'forrige'} />
                     </Button>
-                    <FlashingButton
-                        onClick={onNesteClick}
-                        icon={nesteButtonIcon}
-                        iconPosition={'right'}
-                        loading={nesteButtonLoading}
-                    >
-                        <Tekst id={nesteButtonTekst} />
-                    </FlashingButton>
-                </div>
+                )}
+                <FlashingButton
+                    onClick={onNesteClick}
+                    icon={nesteButtonIcon}
+                    iconPosition={'right'}
+                    loading={nesteButtonLoading}
+                >
+                    <Tekst id={nesteButtonTekst} />
+                </FlashingButton>
             </div>
-            <Button variant={'tertiary'} onClick={onAvbrytClick}>
-                <Tekst id={'avbrytUtfylling'} />
-            </Button>
+            {onAvbrytClick && (
+                <Button variant={'tertiary'} onClick={onAvbrytClick} className={style.avbryt}>
+                    <Tekst id={'avbrytUtfylling'} />
+                </Button>
+            )}
         </div>
     );
 };

@@ -1,6 +1,7 @@
 import { KalenderUke } from '@components/kalender/uke/KalenderUke';
 import { MeldekortSteg } from '@meldekort/common/typer/BrukersMeldekortUtfylling';
 import { classNames } from '@utils/classNames';
+import { delOppIUker } from '@components/kalender/meldekortDagUtils';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
 
 import style from './Kalender.module.css';
@@ -13,8 +14,7 @@ type Props = {
 };
 
 export const Kalender = ({ steg, meldekort, kanFylleUtHelg, className }: Props) => {
-    const forsteUke = kanFylleUtHelg ? meldekort.dager.slice(0, 7) : meldekort.dager.slice(0, 5);
-    const andreUke = kanFylleUtHelg ? meldekort.dager.slice(7, 14) : meldekort.dager.slice(7, 12);
+    const [forsteUke, andreUke] = delOppIUker(meldekort.dager, kanFylleUtHelg);
 
     return (
         <div className={classNames(style.kalender, className)}>

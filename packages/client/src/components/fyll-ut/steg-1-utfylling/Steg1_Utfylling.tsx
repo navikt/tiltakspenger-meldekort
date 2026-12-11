@@ -1,0 +1,120 @@
+import { useRef, useState } from 'react';
+import { BodyLong, VStack } from '@navikt/ds-react';
+import { Infokort } from '@components/infokort/Infokort';
+import { Kalender } from '@components/kalender/Kalender';
+import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
+import { Tekst } from '@components/tekst/Tekst';
+import { DagerUtfyltTeller } from '@components/fyll-ut/dager-utfylt-teller/DagerUtfyltTeller';
+import { MeldekortStegWrapper } from '@components/fyll-ut/MeldekortStegWrapper';
+import { MeldekortStegButtons } from '@components/fyll-ut/MeldekortStegButtons';
+import { useInitMeldekortSteg } from '@components/fyll-ut/useInitMeldekortSteg';
+import { TidsstyrteMeldekortVarsler } from '@components/varsler/TidsstyrteMeldekortVarsler';
+import { useRouting } from '@routing/useRouting';
+import { getPath, getPathForMeldekortSteg, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
+import { antallDagerValidering } from '@utils/utfyllingValidering';
+import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
+import { UtfyllingModal } from './modal/UtfyllingModal';
+import { UtfyllingHjelp } from './utfylling-hjelp/UtfyllingHjelp';
+
+import style from './Steg1_Utfylling.module.css';
+
+type SSRProps = {
+    brukersMeldekort: Meldekort;
+    kanFylleUtHelg: boolean;
+};
+
+export const Steg1_Utfylling = ({ brukersMeldekort, kanFylleUtHelg }: SSRProps) => {
+    const { meldekortUtfylling } = useMeldekortUtfylling();
+
+    useInitMeldekortSteg(brukersMeldekort, 'utfylling');
+
+    if (!meldekortUtfylling) {
+        return null;
+    }
+
+    return (
+        <Utfylling
+            brukersMeldekort={brukersMeldekort}
+            meldekortUtfylling={meldekortUtfylling}
+            kanFylleUtHelg={kanFylleUtHelg}
+        />
+    );
+};
+
+const Utfylling = ({
+    brukersMeldekort,
+    meldekortUtfylling,
+    kanFylleUtHelg,
+}: SSRProps & { meldekortUtfylling: Meldekort }) => {
+    const { navigate } = useRouting();
+    const { setMeldekortSteg } = useMeldekortUtfylling();
+
+    const varselRef = useRef<HTMLDivElement>(null);
+
+    const [visAntallDagerFeil, setVisAntallDagerFeil] = useState(false);
+
+    const { harForMangeDagerBesvart, harIngenDagerBesvart, harForFaDagerBesvart } =
+        antallDagerValidering(brukersMeldekort, meldekortUtfylling);
+
+    const gåTilNesteSteg = () => {
+        if (harIngenDagerBesvart || harForFaDagerBesvart || harForMangeDagerBesvart) {
+            setVisAntallDagerFeil(true);
+            setTimeout(() => varselRef.current?.focus());
+            return false;
+        }
+
+        setMeldekortSteg('oppsummering');
+        navigate(getPathForMeldekortSteg('oppsummering', meldekortUtfylling.id));
+        return true;
+    };
+
+    return (
+        <MeldekortStegWrapper
+            info={
+                <Infokort variant={'info'}>
+                    <VStack gap={'space-8'}>
+                        <BodyLong>
+                            <Tekst
+                                id={'antallTiltaksdager'}
+                                resolverProps={{ antall: brukersMeldekort.maksAntallDager }}
+                            />
+                        </BodyLong>
+                        <TidsstyrteMeldekortVarsler meldekort={brukersMeldekort} utenInfokort />
+                    </VStack>
+                </Infokort>
+            }
+        >
+            <BodyLong spacing>
+                <Tekst id={'utfyllingIngress'} />
+            </BodyLong>
+            <UtfyllingHjelp />
+
+            <Kalender
+                meldekort={meldekortUtfylling}
+                steg={'utfylling'}
+                kanFylleUtHelg={kanFylleUtHelg}
+                className={style.kalender}
+            />
+
+            <DagerUtfyltTeller
+                brukersMeldekort={brukersMeldekort}
+                meldekortUtfylling={meldekortUtfylling}
+                visValideringsfeil={visAntallDagerFeil}
+                className={style.teller}
+                ref={varselRef}
+            />
+
+            <div className={style.knapper}>
+                <MeldekortStegButtons
+                    onNesteClick={gåTilNesteSteg}
+                    onAvbrytClick={() => {
+                        setMeldekortSteg('utfylling');
+                        navigate(getPath(siteRoutePaths.forside));
+                    }}
+                />
+            </div>
+
+            <UtfyllingModal />
+        </MeldekortStegWrapper>
+    );
+};

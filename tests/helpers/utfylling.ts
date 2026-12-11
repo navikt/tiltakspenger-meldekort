@@ -4,15 +4,18 @@ import { MeldekortDagStatus } from '../../packages/common/src/typer/MeldekortBru
 import { MeldekortUtfyltDTO } from '../../packages/common/src/typer/BrukersMeldekortUtfylling';
 import { checkbox, knapp, radio, tekst } from './utils';
 
-const fraværIngress = {
-    [MeldekortDagStatus.FRAVÆR_SYK]: 'fraværModalSykIngress',
-    [MeldekortDagStatus.FRAVÆR_SYKT_BARN]: 'fraværModalSyktBarnIngress',
+const fraværValg = {
+    [MeldekortDagStatus.FRAVÆR_SYK]: 'utfyllingValgSyk',
+    [MeldekortDagStatus.FRAVÆR_SYKT_BARN]: 'utfyllingValgSyktBarn',
     [MeldekortDagStatus.FRAVÆR_STERKE_VELFERDSGRUNNER_ELLER_JOBBINTERVJU]:
-        'fraværModalSterkeVelferdsgrunnerEllerJobbintervjuIngress',
-    [MeldekortDagStatus.FRAVÆR_ANNET]: 'fraværModalIkkeGodkjentIngress',
+        'utfyllingValgSterkeVelferdsgrunnerEllerJobbintervju',
+    [MeldekortDagStatus.FRAVÆR_ANNET]: 'utfyllingValgAnnetFravær',
 } as const;
 
-export type Fraværstype = keyof typeof fraværIngress;
+export type Fraværstype = keyof typeof fraværValg;
+
+type UtfyllingValgTekstId =
+    (typeof fraværValg)[Fraværstype] | 'utfyllingValgDeltatt' | 'utfyllingValgLønnetArbeid';
 
 /**
  * Fravær er enten et antall dager med sykdom, eller én dag per fraværstype i rekkefølge
@@ -23,71 +26,50 @@ export type Utfylling = {
     deltatt: number;
 };
 
-export const fyllUtSteg = async (page: Page, utfylling: Utfylling) => {
-    await fyllUtFraværSteg(page, utfylling.fravær);
-    await fyllUtLønnSteg(page, utfylling.lønn);
-    await fyllUtDeltattSteg(page, utfylling.deltatt);
-};
-
-/**
- * Fyller ut fravær på de første dagene i meldekortet
- */
-export const fyllUtFraværSteg = async (page: Page, fravær: Utfylling['fravær']) => {
-    const fraværstyper: Fraværstype[] =
-        typeof fravær === 'number'
-            ? Array<Fraværstype>(fravær).fill(MeldekortDagStatus.FRAVÆR_SYK)
-            : fravær;
-
-    await radio(
-        page,
-        fraværstyper.length > 0 ? 'fraværHarHattFraværSvarJa' : 'fraværHarHattFraværSvarNei',
-    ).click();
-
-    const velgFraværKnapper = page.getByRole('button', {
-        // datoTekst varierer for hver dag, så vi matcher på alt utenom den
+// datoTekst varierer for hver dag, så vi matcher på alt utenom den
+export const velgDagKnapper = (page: Page) =>
+    page.getByRole('button', {
         name: getTekst({
-            id: 'fraværPanelRegistrerSR',
+            id: 'utfyllingPanelVelgSR',
             locale: 'nb',
             resolverProps: { datoTekst: '' },
         }),
         exact: false,
     });
 
-    for (const [i, fraværstype] of fraværstyper.entries()) {
-        await expect(velgFraværKnapper.nth(i)).toHaveText(tekst('fraværPanelRegistrer'));
-        await velgFraværKnapper.nth(i).click();
-        await expect(page.getByRole('dialog')).toBeVisible();
-        await radio(page, fraværIngress[fraværstype]).click();
-        await knapp(page, 'lagre').click();
+/**
+ * Velger status for neste dag som ikke er fylt ut
+ */
+export const velgStatusForNesteDag = async (page: Page, valg: UtfyllingValgTekstId) => {
+    const dialog = page.getByRole('dialog');
+
+    await velgDagKnapper(page).first().click();
+    await expect(dialog).toBeVisible();
+    await radio(page, valg).click();
+    await knapp(page, 'lagre').click();
+    await expect(dialog).toBeHidden();
+};
+
+/**
+ * Fyller ut dagene i rekkefølge (fravær, lønn, deltatt) og trykker på neste steg.
+ */
+export const fyllUtSteg = async (page: Page, utfylling: Utfylling) => {
+    const fraværstyper: Fraværstype[] =
+        typeof utfylling.fravær === 'number'
+            ? Array<Fraværstype>(utfylling.fravær).fill(MeldekortDagStatus.FRAVÆR_SYK)
+            : utfylling.fravær;
+
+    const valg: UtfyllingValgTekstId[] = [
+        ...fraværstyper.map((fraværstype) => fraværValg[fraværstype]),
+        ...Array<UtfyllingValgTekstId>(utfylling.lønn).fill('utfyllingValgLønnetArbeid'),
+        ...Array<UtfyllingValgTekstId>(utfylling.deltatt).fill('utfyllingValgDeltatt'),
+    ];
+
+    for (const v of valg) {
+        await velgStatusForNesteDag(page, v);
     }
 
     await knapp(page, 'neste').click();
-};
-
-export const fyllUtLønnSteg = async (page: Page, antallDager: number) => {
-    await radio(
-        page,
-        antallDager > 0 ? 'lønnHarMottattLønnSvarJa' : 'lønnHarMottattLønnSvarNei',
-    ).click();
-
-    await klikkCheckboxer(page, 'lønnDagPrefix', antallDager);
-    await knapp(page, 'neste').click();
-};
-
-export const fyllUtDeltattSteg = async (page: Page, antallDager: number) => {
-    await klikkCheckboxer(page, 'deltattDagPrefix', antallDager);
-    await knapp(page, 'neste').click();
-};
-
-const klikkCheckboxer = async (
-    page: Page,
-    prefix: 'lønnDagPrefix' | 'deltattDagPrefix',
-    antall: number,
-) => {
-    const checkboxer = checkbox(page, prefix);
-    for (let i = 0; i < antall; ++i) {
-        await checkboxer.nth(i).click();
-    }
 };
 
 /**
@@ -101,7 +83,7 @@ export const sendInn = async (page: Page): Promise<MeldekortUtfyltDTO> => {
     await knapp(page, 'sendInn').click();
     await expect(bekreftVarsel).toBeVisible();
 
-    await checkbox(page, 'oppsummeringBekrefter').click();
+    await checkbox(page, 'oppsummeringBekrefterRiktigeOpplysninger').click();
     await expect(bekreftVarsel).toBeHidden();
 
     const sendInnRequest = page.waitForRequest((request) =>

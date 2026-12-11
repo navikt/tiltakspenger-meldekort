@@ -1,5 +1,5 @@
-import test, { expect } from '@playwright/test';
-import { checkbox, gåTil, knapp, tekst, testsBaseUrl } from './helpers/utils';
+import test, { expect, Page } from '@playwright/test';
+import { gåTil, tekst, testsBaseUrl } from './helpers/utils';
 import {
     antallDagerMedStatus,
     Fraværstype,
@@ -8,7 +8,14 @@ import {
     Utfylling,
 } from './helpers/utfylling';
 import { MeldekortDagStatus } from '../packages/common/src/typer/MeldekortBruker';
-import { demoInnvilgelseCookieNavn, serialiserDemoInnvilgelse } from '../packages/common/src/demo';
+import {
+    demoInnvilgelseCookieNavn,
+    parseDemoInnvilgelse,
+    serialiserDemoInnvilgelse,
+} from '../packages/common/src/demo';
+
+// Utfylling av mange dager via modalen tar tid, særlig i Safari
+test.describe.configure({ timeout: 60_000 });
 
 const {
     FRAVÆR_SYK,
@@ -55,30 +62,19 @@ const kanSendesInn: Array<{ navn: string } & UtfyllingMedFraværstyper> = [
     },
 ];
 
-const stoppes: Array<{ navn: string; feil: 'forMangeDagerEnkel' | 'forFaDagerEnkel' } & Utfylling> =
-    [
-        {
-            navn: '10 dager som før revurderingen',
-            fravær: [],
-            lønn: 0,
-            deltatt: 10,
-            feil: 'forMangeDagerEnkel',
-        },
-        {
-            navn: 'én dag for mye med fravær',
-            fravær: [FRAVÆR_SYK, FRAVÆR_SYKT_BARN],
-            lønn: 0,
-            deltatt: 3,
-            feil: 'forMangeDagerEnkel',
-        },
-        {
-            navn: 'én dag for lite',
-            fravær: [FRAVÆR_SYKT_BARN],
-            lønn: 0,
-            deltatt: 2,
-            feil: 'forFaDagerEnkel',
-        },
-    ];
+const forMange: Array<{ navn: string } & Utfylling> = [
+    { navn: '10 dager som før revurderingen', fravær: [], lønn: 0, deltatt: 10 },
+    {
+        navn: 'én dag for mye med fravær',
+        fravær: [FRAVÆR_SYK, FRAVÆR_SYKT_BARN],
+        lønn: 0,
+        deltatt: 3,
+    },
+];
+
+const forFå: Array<{ navn: string } & Utfylling> = [
+    { navn: 'én dag for lite', fravær: [FRAVÆR_SYKT_BARN], lønn: 0, deltatt: 2 },
+];
 
 test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, () => {
     test.beforeEach(async ({ page, context }) => {
@@ -89,12 +85,12 @@ test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, (
                 url: testsBaseUrl,
             },
         ]);
-        await gåTil(page, '/meldekort_2/fraver');
+        await gåTil(page, '/meldekort_2/fyll-ut');
     });
 
-    test('viser antall dager i vedtaket på fravær-steget', async ({ page }) => {
+    test('viser antall tiltaksdager på utfyllingssteget', async ({ page }) => {
         await expect(
-            page.getByText(tekst('antallDagerVedtak', { antall: antallDager })),
+            page.getByText(tekst('antallTiltaksdager', { antall: antallDager })),
         ).toBeVisible();
     });
 
@@ -123,23 +119,43 @@ test.describe(`Meldekort med vedtak om ${antallDager} dager per meldeperiode`, (
         });
     }
 
-    for (const utfylling of stoppes) {
-        test(`stoppes med ${utfylling.feil}: ${utfylling.navn}`, async ({ page }) => {
-            const innsendinger: string[] = [];
-            page.on('request', (request) => {
-                if (request.url().endsWith('/api/send-inn')) innsendinger.push(request.url());
-            });
+    const registrerInnsendinger = (page: Page) => {
+        const innsendinger: string[] = [];
+        page.on('request', (request) => {
+            if (request.url().endsWith('/api/send-inn')) innsendinger.push(request.url());
+        });
+        return innsendinger;
+    };
+
+    for (const utfylling of forMange) {
+        test(`stoppes på utfyllingen med for mange dager: ${utfylling.navn}`, async ({ page }) => {
+            const innsendinger = registrerInnsendinger(page);
 
             await fyllUtSteg(page, utfylling);
-            await expect(page).toHaveURL(/send-inn$/);
-
-            await checkbox(page, 'oppsummeringBekrefter').click();
-            await knapp(page, 'sendInn').click();
 
             await expect(
-                page.getByText(tekst(utfylling.feil, { maks: antallDager })),
+                page.getByText(tekst('forMangeDagerBesvart', { maks: antallDager })),
             ).toBeVisible();
-            await expect(page).toHaveURL(/send-inn$/);
+            await expect(page).toHaveURL(/fyll-ut$/);
+            expect(innsendinger).toHaveLength(0);
+        });
+    }
+
+    for (const utfylling of forFå) {
+        test(`stoppes på utfyllingen med for få dager: ${utfylling.navn}`, async ({ page }) => {
+            const innsendinger = registrerInnsendinger(page);
+
+            await fyllUtSteg(page, utfylling);
+
+            await expect(
+                page.getByText(
+                    tekst('forFaDagerVarsel', {
+                        antall: utfylling.fravær.length + utfylling.lønn + utfylling.deltatt,
+                        maks: antallDager,
+                    }),
+                ),
+            ).toBeVisible();
+            await expect(page).toHaveURL(/fyll-ut$/);
             expect(innsendinger).toHaveLength(0);
         });
     }
@@ -155,5 +171,18 @@ test('demoen lar deg velge antall dager per meldeperiode', async ({ page, contex
     const cookie = (await context.cookies(testsBaseUrl)).find(
         (kandidat) => kandidat.name === demoInnvilgelseCookieNavn,
     );
-    expect(cookie?.value).toMatch(new RegExp(`_${antallDager}$`));
+    expect(parseDemoInnvilgelse(cookie?.value ?? '')?.antallDager).toBe(antallDager);
+});
+
+test('demoen med egen periode gir første meldeperiode til utfylling', async ({ page, context }) => {
+    await context.addCookies([
+        {
+            name: demoInnvilgelseCookieNavn,
+            value: serialiserDemoInnvilgelse({ fraOgMed: '2026-10-12', tilOgMed: '2026-11-08' }),
+            url: testsBaseUrl,
+        },
+    ]);
+    await gåTil(page, '/meldekort_2/fyll-ut');
+
+    await expect(page.getByText(tekst('undertekstUker', { uke1: 42, uke2: 43 }))).toBeVisible();
 });

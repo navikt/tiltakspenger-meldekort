@@ -14,6 +14,9 @@ const tsCommonRules = {
     '@typescript-eslint/ban-ts-comment': 'off',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^(_|req|res|next)$' }],
 };
+const refMelding =
+    'ref sendes ikke videre som prop i prod (preact/compat). Bruk ComponentPropsWithoutRef og forwardRef.';
+
 export default [
     {
         ignores: ['**/dist/**', '**/_ssr-dist/**', 'deploy/**', '**/*.cjs', '**/*.mjs', '**/*.js', 'tests'],
@@ -39,6 +42,32 @@ export default [
             'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
             'react/react-in-jsx-scope': 'off',
             'react-hooks/set-state-in-effect': 'warn',
+            // Prod-bygget bruker preact/compat, som ikke sender ref videre som prop til
+            // funksjonskomponenter. Komponenter som tar imot ref må derfor bruke forwardRef.
+            '@typescript-eslint/no-restricted-types': [
+                'error',
+                {
+                    types: Object.fromEntries(
+                        [
+                            'ComponentProps',
+                            'React.ComponentProps',
+                            'ComponentPropsWithRef',
+                            'React.ComponentPropsWithRef',
+                        ].map((type) => [type, { message: refMelding }]),
+                    ),
+                },
+            ],
+            'no-restricted-syntax': [
+                'error',
+                {
+                    selector: ":function > ObjectPattern > Property[key.name='ref']",
+                    message: refMelding,
+                },
+                {
+                    selector: "TSPropertySignature[key.name='ref']",
+                    message: refMelding,
+                },
+            ],
         },
     },
     // Server — håndhever at importer er deklarert i server/package.json

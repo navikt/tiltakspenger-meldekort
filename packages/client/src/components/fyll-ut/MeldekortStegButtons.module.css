@@ -1,10 +1,9 @@
 .knapper {
     display: flex;
-    gap: 0.5rem;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
 }
 
-.knapper {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1rem;
+.avbryt {
+    margin-top: 1.5rem;
 }

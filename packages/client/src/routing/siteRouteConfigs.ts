@@ -2,11 +2,9 @@ import React from 'react';
 import { SiteRouteName, SiteRoutePath, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { Forside } from '@components/forside/Forside';
 import { InnsendteMeldekort } from '@components/innsendte/InnsendteMeldekort';
-import { Steg3_Deltakelse } from '@components/fyll-ut/steg-3-deltakelse/Steg3_Deltakelse';
-import { Steg1_Fravær } from '@components/fyll-ut/steg-1-fravær/Steg1_Fravær';
-import { Steg4_Oppsummering } from '@components/fyll-ut/steg-4-oppsummering/Steg4_Oppsummering';
-import { Steg5_Kvittering } from '@components/fyll-ut/steg-5-kvittering/Steg5_Kvittering';
-import { Steg2_Lønn } from '@components/fyll-ut/steg-2-lønn/Steg2_Lønn';
+import { Steg1_Utfylling } from '@components/fyll-ut/steg-1-utfylling/Steg1_Utfylling';
+import { Steg2_Oppsummering } from '@components/fyll-ut/steg-2-oppsummering/Steg2_Oppsummering';
+import { Steg3_Kvittering } from '@components/fyll-ut/steg-3-kvittering/Steg3_Kvittering';
 import { KorrigerMeldekortSendInn } from '@components/korrigerMeldekort/send-inn/KorrigerMeldekortSendInn';
 import KorrigerMeldekortKvittering from '@components/korrigerMeldekort/KorrigerMeldekortKvittering';
 import InnsendteMeldekortForKjede from '@components/innsendteMeldekortForKjede/InnsendteMeldekortForKjede';
@@ -31,25 +29,17 @@ export const siteRouteConfigs = {
         path: siteRoutePaths.meldekortForKjede,
         Component: InnsendteMeldekortForKjede,
     },
-    deltakelse: {
-        path: siteRoutePaths.deltakelse,
-        Component: Steg3_Deltakelse,
-    },
-    fravær: {
-        path: siteRoutePaths.fravær,
-        Component: Steg1_Fravær,
-    },
-    lønn: {
-        path: siteRoutePaths.lønn,
-        Component: Steg2_Lønn,
+    utfylling: {
+        path: siteRoutePaths.utfylling,
+        Component: Steg1_Utfylling,
     },
     sendInn: {
         path: siteRoutePaths.sendInn,
-        Component: Steg4_Oppsummering,
+        Component: Steg2_Oppsummering,
     },
     kvittering: {
         path: siteRoutePaths.kvittering,
-        Component: Steg5_Kvittering,
+        Component: Steg3_Kvittering,
     },
     korrigeringMeldekort: {
         path: siteRoutePaths.korrigeringMeldekort,

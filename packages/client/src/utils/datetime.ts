@@ -1,10 +1,10 @@
 import dayjs, { Dayjs } from 'dayjs';
 import 'dayjs/locale/nb.js';
-import weekOfYear from 'dayjs/plugin/weekOfYear.js';
+import isoWeek from 'dayjs/plugin/isoWeek.js';
 import localizedFormat from 'dayjs/plugin/localizedFormat.js';
 import { TeksterLocale } from '@meldekort/common/locale';
 
-dayjs.extend(weekOfYear);
+dayjs.extend(isoWeek);
 dayjs.extend(localizedFormat);
 
 type FormatterDatoProps = {
@@ -37,13 +37,32 @@ export const formatterDato = ({
         : formattert;
 };
 
+export const formatterDatoNumerisk = ({
+    dato,
+    medUkeDag,
+    locale,
+}: {
+    dato: string;
+    medUkeDag?: boolean;
+    locale: TeksterLocale;
+}) => {
+    const formattert = lokalTid(dato, locale).format(`${medUkeDag ? 'dddd ' : ''}DD.MM.YYYY`);
+    return formattert.replace(/^./, (match) => match.toUpperCase());
+};
+
+export const formatterUkedag = (dato: string, locale: TeksterLocale) =>
+    lokalTid(dato, locale)
+        .format('dddd')
+        .replace(/^./, (match) => match.toUpperCase());
+
 export const formatterDatoTid = (datoTid: string, locale: TeksterLocale) => {
     const template = locale === 'en' ? 'D MMMM YYYY [at] H:mm' : 'D[.] MMMM YYYY [kl.] H:mm';
     return lokalTid(datoTid, locale).format(template);
 };
 
+// ISO-uker, slik som backend (WeekFields for nb-NO)
 export const getUkenummer = (datoTid: string) => {
-    return dayjs(datoTid).week();
+    return dayjs(datoTid).isoWeek();
 };
 
 export const lokalTid = (date: string, locale: TeksterLocale): Dayjs => {

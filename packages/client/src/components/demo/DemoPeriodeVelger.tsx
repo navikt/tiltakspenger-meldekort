@@ -47,7 +47,8 @@ export const DemoPeriodeVelger = () => {
         ? (forhåndsvalg.find(
               (kandidat) =>
                   kandidat.innvilgelse?.fraOgMed === aktivInnvilgelse.fraOgMed &&
-                  kandidat.innvilgelse.tilOgMed === aktivInnvilgelse.tilOgMed,
+                  kandidat.innvilgelse.tilOgMed === aktivInnvilgelse.tilOgMed &&
+                  aktivInnvilgelse.medInnsendtMeldekort,
           )?.valg ?? 'egen')
         : 'standard';
 
@@ -203,6 +204,7 @@ const mandagIUkenFor = (dato: Dayjs) => dato.subtract((dato.day() + 6) % 7, 'day
 const innvilgelseRundtMeldekort = (nesteMeldekortStart: Dayjs): DemoInnvilgelsesperiode => ({
     fraOgMed: nesteMeldekortStart.subtract(14, 'day').format('YYYY-MM-DD'),
     tilOgMed: nesteMeldekortStart.add(13, 'day').format('YYYY-MM-DD'),
+    medInnsendtMeldekort: true,
 });
 
 // Meldekortet til utfylling skal dekke uken med julaften og uken etter, som treffer julevarselet

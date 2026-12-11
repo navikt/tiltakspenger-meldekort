@@ -8,7 +8,7 @@ import {
     MeldekortStatus,
 } from '@meldekort/common/typer/MeldekortBruker';
 import dayjs, { Dayjs } from 'dayjs';
-import weekOfYear from 'dayjs/plugin/weekOfYear.js';
+import isoWeek from 'dayjs/plugin/isoWeek.js';
 import { ArenaMeldekortStatus, MeldekortBrukerDTO } from '@meldekort/common/typer/meldekort-bruker';
 import { brukerTesterPågår } from '@utils/env';
 import { KorrigerMeldekortResponse } from '@meldekort/common/typer/KorrigerMeldekort';
@@ -20,7 +20,7 @@ import {
     serialiserDemoInnvilgelse,
 } from '@meldekort/common/demo';
 
-dayjs.extend(weekOfYear);
+dayjs.extend(isoWeek);
 
 export const fetchFraApiMock: FetchFraApi = async (req, path, _2, body) => {
     if (__INKLUDER_TESTSCENARIO__) {
@@ -232,9 +232,8 @@ const hentDemoTilstand = (req: Request): DemoTilstand => {
 
 const lagTilstandForInnvilgelse = (innvilgelse: DemoInnvilgelsesperiode): DemoTilstand => {
     const førsteMeldeperiodeStart = mandagIUkenFor(dayjs(innvilgelse.fraOgMed));
-    const harFlerePerioder = dayjs(innvilgelse.tilOgMed).diff(førsteMeldeperiodeStart, 'day') >= 14;
 
-    const forrige = harFlerePerioder
+    const forrige = innvilgelse.medInnsendtMeldekort
         ? lagMeldekortForPeriode(førsteMeldeperiodeStart, innvilgelse, {
               nummer: 1,
               innsendt: true,
@@ -242,7 +241,7 @@ const lagTilstandForInnvilgelse = (innvilgelse: DemoInnvilgelsesperiode): DemoTi
         : null;
 
     const neste = lagMeldekortForPeriode(
-        harFlerePerioder ? førsteMeldeperiodeStart.add(14, 'day') : førsteMeldeperiodeStart,
+        forrige ? førsteMeldeperiodeStart.add(14, 'day') : førsteMeldeperiodeStart,
         innvilgelse,
         { nummer: 2, innsendt: false },
     );
@@ -300,8 +299,8 @@ const lagMeldekortForPeriode = (
         versjon: 1,
         fraOgMed: periodeStart.format('YYYY-MM-DD'),
         tilOgMed: periodeStart.add(13, 'day').format('YYYY-MM-DD'),
-        uke1: periodeStart.week(),
-        uke2: periodeStart.add(7, 'day').week(),
+        uke1: periodeStart.isoWeek(),
+        uke2: periodeStart.add(7, 'day').isoWeek(),
         maksAntallDager,
         status: innsendt ? MeldekortStatus.INNSENDT : MeldekortStatus.KAN_UTFYLLES,
         innsendt: innsendt ? periodeStart.add(14, 'day').hour(8).toISOString() : null,
@@ -350,4 +349,5 @@ const mockMeldekortBruker = (tilstand: DemoTilstand): MeldekortBrukerDTO => ({
     forrigeMeldekort: tilstand.forrigeMeldekort ?? undefined,
     harSoknadUnderBehandling: false,
     kanSendeInnHelgForMeldekort: false,
+    navn: { fornavn: 'Ola', mellomnavn: null, etternavn: 'Nordmann' },
 });

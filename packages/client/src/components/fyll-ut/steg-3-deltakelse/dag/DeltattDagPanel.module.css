@@ -1,7 +1,0 @@
-.valgt {
-    background-color: var(--ax-bg-success-moderate);
-
-    &:hover {
-        background-color: var(--ax-bg-success-moderate-hover);
-    }
-}

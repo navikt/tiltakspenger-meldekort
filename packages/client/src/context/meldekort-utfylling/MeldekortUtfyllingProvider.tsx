@@ -18,9 +18,6 @@ export const MeldekortUtfyllingProvider = ({ children }: Props) => {
     const [meldekortUtfylling, setMeldekortUtfylling] = useState<Meldekort | undefined>(undefined);
     const [valgtMeldekortDag, setValgtMeldekortDag] = useState<MeldekortDag | null>(null);
     const [meldekortSteg, setMeldekortSteg] = useState<MeldekortSteg>(STEG_REKKEFOLGE[0]);
-    const [harHattFravær, setHarHattFravær] = useState<boolean | null>(null);
-    const [harMottattLønn, setHarMottattLønn] = useState<boolean | null>(null);
-    const [visValideringsfeil, setVisValideringsfeil] = useState<boolean | null>(null);
     const { valgtSpråk } = useSpråk();
 
     const lagreMeldekortDag = useCallback(
@@ -119,12 +116,6 @@ export const MeldekortUtfyllingProvider = ({ children }: Props) => {
                 setMeldekortSteg,
                 getUndertekster,
                 redirectHvisMeldekortErInnsendt,
-                harHattFravær,
-                setHarHattFravær,
-                harMottattLønn,
-                setHarMottattLønn,
-                visValideringsfeil,
-                setVisValideringsfeil,
             }}
         >
             {children}

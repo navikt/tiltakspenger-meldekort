@@ -4,18 +4,31 @@ import { Infokort } from '@components/infokort/Infokort';
 import { Tekst } from '@components/tekst/Tekst';
 import { useSpråk } from '@context/språk/useSpråk';
 import { førstePåskedagPerÅr } from '@meldekort/common/appConfig';
+import { getUkenummer } from '@utils/datetime';
 import dayjs from 'dayjs';
 
 type Props = {
     meldekort: Meldekort;
     className?: string;
+    // Viser bare innholdet i varslene, for bruk inne i en annen infoboks
+    utenInfokort?: boolean;
 };
 
-export const TidsstyrteMeldekortVarsler = ({ meldekort, className }: Props) => {
+export const TidsstyrteMeldekortVarsler = ({ meldekort, className, utenInfokort }: Props) => {
     const aktuelleVarsler = varsler.filter((varsel) => varsel.skalVises(meldekort));
 
     if (aktuelleVarsler.length === 0) {
         return null;
+    }
+
+    if (utenInfokort) {
+        return (
+            <VStack gap={'space-8'} className={className}>
+                {aktuelleVarsler.map(({ id, Component }) => (
+                    <Component key={id} />
+                ))}
+            </VStack>
+        );
     }
 
     return (
@@ -59,7 +72,7 @@ const varselPåske: VarselForTidsrom = {
             return false;
         }
 
-        const påskeuke1 = dayjs(easterDate).week();
+        const påskeuke1 = getUkenummer(easterDate);
         const påskeuke2 = påskeuke1 + 1;
 
         return [påskeuke1, påskeuke2].some((påskeuke) => påskeuke === uke1 || påskeuke === uke2);

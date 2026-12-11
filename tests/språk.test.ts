@@ -18,8 +18,28 @@ const knapp = (page: Page, locale: TeksterLocale, id: TekstId) =>
 const radio = (page: Page, locale: TeksterLocale, id: TekstId) =>
     page.getByRole('radio', { name: tekstPå(locale, id) });
 
+const endreKnapp = (page: Page, locale: TeksterLocale) =>
+    page.getByRole('button', { name: tekstPå(locale, 'utfyllingPanelEndre') });
+
+const velgStatusForFørsteDag = async (page: Page, locale: TeksterLocale) => {
+    await page
+        .getByRole('button', {
+            name: getTekst({
+                id: 'utfyllingPanelVelgSR',
+                locale,
+                resolverProps: { datoTekst: '' },
+            }),
+            exact: false,
+        })
+        .first()
+        .click();
+    await radio(page, locale, 'utfyllingValgDeltatt').click();
+    await knapp(page, locale, 'lagre').click();
+    await expect(page.getByRole('dialog')).toBeHidden();
+};
+
 const forventSpråk = async (page: Page, locale: TeksterLocale) => {
-    await expect(page.getByText(tekstPå(locale, 'forsideVedlikeholdTittel'))).toBeVisible();
+    await expect(knapp(page, locale, 'startUtfylling')).toBeVisible();
     await expect(dekoratørensValgteSpråk(page)).toHaveAttribute('data-locale', locale);
 };
 
@@ -51,8 +71,8 @@ test.describe('Språket bestemmes av URL-en', () => {
             const html = await (await page.request.get(`${testsBaseUrl}${path}`)).text();
             const annetSpråk = locale === 'nb' ? 'en' : 'nb';
 
-            expect(html).toContain(tekstPå(locale, 'forsideVedlikeholdTittel'));
-            expect(html).not.toContain(tekstPå(annetSpråk, 'forsideVedlikeholdTittel'));
+            expect(html).toContain(tekstPå(locale, 'startUtfylling'));
+            expect(html).not.toContain(tekstPå(annetSpråk, 'startUtfylling'));
         });
 
         test(`${path} gir ${locale} i både innhold og dekoratør`, async ({ page }) => {
@@ -90,21 +110,24 @@ test.describe('Språkvelgeren i dekoratøren', () => {
     });
 
     test('beholder siden man står på', async ({ page }) => {
-        await gåTil(page, `/${meldekort.id}/fraver`);
+        await gåTil(page, `/${meldekort.id}/fyll-ut`);
 
         await velgSpråkIDekoratøren(page, 'en');
 
-        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fraver/en`);
-        await expect(radio(page, 'en', 'fraværHarHattFraværSvarJa')).toBeVisible();
+        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut/en`);
+        await expect(
+            page.getByRole('heading', { name: tekstPå('en', 'utfyllingTittel') }),
+        ).toBeVisible();
     });
 
     test('beholder det som er fylt ut', async ({ page }) => {
-        await gåTil(page, `/${meldekort.id}/fraver`);
-        await radio(page, 'nb', 'fraværHarHattFraværSvarJa').check();
+        await gåTil(page, `/${meldekort.id}/fyll-ut`);
+        await velgStatusForFørsteDag(page, 'nb');
+        await expect(endreKnapp(page, 'nb')).toHaveCount(1);
 
         await velgSpråkIDekoratøren(page, 'en');
 
-        await expect(radio(page, 'en', 'fraværHarHattFraværSvarJa')).toBeChecked();
+        await expect(endreKnapp(page, 'en')).toHaveCount(1);
     });
 });
 
@@ -138,15 +161,19 @@ test.describe('Nettleserhistorikk', () => {
 
 test.describe('Navigering i appen beholder språket', () => {
     test('knapper i utfyllingen', async ({ page }) => {
-        await gåTil(page, `/${meldekort.id}/fraver/en`);
-        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fraver/en`);
+        await gåTil(page, '/en');
 
-        await radio(page, 'en', 'fraværHarHattFraværSvarNei').click();
+        await knapp(page, 'en', 'startUtfylling').click();
+        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut/en`);
+
+        for (let i = 0; i < meldekort.maksAntallDager; ++i) {
+            await velgStatusForFørsteDag(page, 'en');
+        }
         await knapp(page, 'en', 'neste').click();
-        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/lonn/en`);
+        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/send-inn/en`);
 
         await knapp(page, 'en', 'forrige').click();
-        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fraver/en`);
+        await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fyll-ut/en`);
     });
 
     test('lenker', async ({ page }) => {

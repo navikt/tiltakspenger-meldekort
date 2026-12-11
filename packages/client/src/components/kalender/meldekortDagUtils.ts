@@ -58,10 +58,19 @@ export const statusTilTekstId: Record<MeldekortDagStatus, TekstId> = {
     [MeldekortDagStatus.IKKE_RETT_TIL_TILTAKSPENGER]: 'statusIkkeRettTilTiltakspenger',
 } as const;
 
+/**
+ * Kortere/annerledes statustekster for dagpanelene i utfyllingen. Statuser som ikke kan velges i utfyllingen
+ * bruker de samme tekstene som ellers.
+ */
+export const utfyllingStatusTilTekstId: Record<MeldekortDagStatus, TekstId> = {
+    ...statusTilTekstId,
+    [MeldekortDagStatus.DELTATT_UTEN_LØNN_I_TILTAKET]: 'utfyllingStatusDeltatt',
+    [MeldekortDagStatus.DELTATT_MED_LØNN_I_TILTAKET]: 'utfyllingStatusLønnetArbeid',
+    [MeldekortDagStatus.IKKE_BESVART]: 'utfyllingStatusIkkeRegistrert',
+} as const;
+
 export const meldekortStegTilTekstId: Record<MeldekortSteg, TekstId> = {
-    deltatt: 'deltattTittel',
-    fravær: 'fraværTittel',
-    lønn: 'lønnTittel',
+    utfylling: 'utfyllingTittel',
     oppsummering: 'oppsummeringTittel',
     kvittering: 'kvitteringTittel',
 } as const;
@@ -73,3 +82,9 @@ export const dagStatusMedFravær: ReadonlySet<MeldekortDagStatus> = new Set([
     MeldekortDagStatus.FRAVÆR_GODKJENT_AV_NAV,
     MeldekortDagStatus.FRAVÆR_ANNET,
 ]);
+
+// Meldekortet har alltid 14 dager. Helgedagene vises bare hvis bruker kan fylle ut helg.
+export const delOppIUker = <Dag>(dager: Dag[], kanFylleUtHelg: boolean): [Dag[], Dag[]] =>
+    kanFylleUtHelg
+        ? [dager.slice(0, 7), dager.slice(7, 14)]
+        : [dager.slice(0, 5), dager.slice(7, 12)];

@@ -1,4 +1,7 @@
+.riktigeOpplysninger {
+    margin-bottom: 2rem;
+}
+
 .knapp {
-    max-width: 200px;
-    margin: 1rem 0;
+    align-self: flex-start;
 }

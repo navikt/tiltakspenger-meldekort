@@ -13,11 +13,10 @@ import {
 } from './helpers/utils';
 import {
     antallDagerMedStatus,
-    fyllUtDeltattSteg,
-    fyllUtFraværSteg,
-    fyllUtLønnSteg,
     fyllUtSteg,
     sendInn,
+    velgDagKnapper,
+    velgStatusForNesteDag,
 } from './helpers/utfylling';
 import { MeldekortDagStatus } from '../packages/common/src/typer/MeldekortBruker';
 import { MeldekortUtfyltDTO } from '../packages/common/src/typer/BrukersMeldekortUtfylling';
@@ -25,12 +24,15 @@ import { ErrorCodes } from '../packages/client/src/utils/apiClient';
 import { nyMeldekortTilUtfylling } from './test-data-generators/MeldekortTestData';
 import { nyMeldekortBruker } from './test-data-generators/MeldekortBrukerTestData';
 
+// Utfylling av mange dager via modalen tar tid, særlig i Safari
+test.describe.configure({ timeout: 60_000 });
+
 // 14 dager uten noen besvarte, og maks 10 dager som kan fylles ut
 const meldekort = nyMeldekortTilUtfylling();
 
 const startUtfylling = async (page: Page, mockApi: MockApi, scenario: ApiScenario = {}) => {
     await mockApi({ meldekort: [meldekort], ...scenario });
-    await gåTil(page, `/${meldekort.id}/fraver`);
+    await gåTil(page, `/${meldekort.id}/fyll-ut`);
 };
 
 test.describe('Meldekort steg', () => {
@@ -38,34 +40,140 @@ test.describe('Meldekort steg', () => {
         await startUtfylling(page, mockApi);
     });
 
-    test('Viser ikke antall dager i vedtaket når maks er 10', async ({ page }) => {
-        await expect(radio(page, 'fraværHarHattFraværSvarNei')).toBeVisible();
+    test('Viser antall tiltaksdager og antall registrerte dager', async ({ page }) => {
         await expect(
-            page.getByText(tekst('antallDagerVedtak', { antall: meldekort.maksAntallDager })),
-        ).toBeHidden();
+            page.getByText(tekst('antallTiltaksdager', { antall: meldekort.maksAntallDager })),
+        ).toBeVisible();
+        await expect(
+            page.getByText(
+                tekst('antallDagerRegistrert', { antall: 0, maks: meldekort.maksAntallDager }),
+            ),
+        ).toBeVisible();
+        await axeTestUtenDekoratøren(page, 'Utfylling uten registrerte dager');
     });
 
-    test('Kan ikke gå videre uten å velge fravær/ikke fravær', async ({ page }) => {
+    test('Kan ikke gå videre uten å fylle ut noen dager', async ({ page }) => {
         await knapp(page, 'neste').click();
 
-        await expect(page.getByText(tekst('fraværSpørsmålIkkeValgt'))).toBeVisible();
-        await axeTestUtenDekoratøren(page, 'Fylt ut deltagelse uten bekreftelse');
+        await expect(page.locator(':focus')).toContainText(tekst('forFaDagerTittel'));
+        await expect(
+            page.getByText(
+                tekst('forFaDagerVarsel', { antall: 0, maks: meldekort.maksAntallDager }),
+            ),
+        ).toBeVisible();
+        await expect(page).toHaveURL(/fyll-ut$/);
+        await axeTestUtenDekoratøren(page, 'Utfylling uten utfylte dager');
     });
 
-    test('Går til send-inn med akseptabelt antall dager utfylt og ingen fravær eller lønn valgt', async ({
-        page,
-    }) => {
-        await fyllUtSteg(page, { fravær: 0, lønn: 0, deltatt: 10 });
+    test('Kan ikke gå videre før alle dagene er fylt ut', async ({ page }) => {
+        const forFaDager = page.getByText(tekst('forFaDagerTittel'));
 
-        await expect(knapp(page, 'sendInn')).toBeVisible();
-        await axeTestUtenDekoratøren(page, 'Send inn uten fravær eller lønn');
+        for (let i = 0; i < meldekort.maksAntallDager - 1; ++i) {
+            await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+        }
+        await expect(forFaDager).toBeHidden();
+
+        await knapp(page, 'neste').click();
+        await expect(forFaDager).toBeVisible();
+        await expect(
+            page.getByText(
+                tekst('forFaDagerVarsel', {
+                    antall: meldekort.maksAntallDager - 1,
+                    maks: meldekort.maksAntallDager,
+                }),
+            ),
+        ).toBeVisible();
+        await expect(page).toHaveURL(/fyll-ut$/);
+
+        await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+        await expect(forFaDager).toBeHidden();
+        await knapp(page, 'neste').click();
+        await expect(page).toHaveURL(/send-inn$/);
     });
 
-    test('Kan fylle ut fravær og gå til send-inn', async ({ page }) => {
-        await fyllUtSteg(page, { fravær: 2, lønn: 0, deltatt: 8 });
+    test('Kan ikke gå videre med for mange dager utfylt', async ({ page, mockApi }) => {
+        // Med helg kan alle 14 dagene fylles ut, mens maks er 10
+        await startUtfylling(page, mockApi, {
+            bruker: nyMeldekortBruker({ kanSendeInnHelgForMeldekort: true }),
+        });
+
+        for (let i = 0; i < meldekort.maksAntallDager + 1; ++i) {
+            await velgStatusForNesteDag(page, 'utfyllingValgDeltatt');
+        }
+
+        const forMangeDager = page.getByText(
+            tekst('forMangeDagerBesvart', { maks: meldekort.maksAntallDager }),
+        );
+        await expect(forMangeDager).toBeVisible();
+
+        await knapp(page, 'neste').click();
+        await expect(page).toHaveURL(/fyll-ut$/);
+    });
+
+    test('Må velge status før lagring i modalen', async ({ page }) => {
+        const dialog = page.getByRole('dialog');
+
+        await velgDagKnapper(page).first().click();
+        await expect(dialog).toBeVisible();
+        await dialog.getByRole('button', { name: tekst('lagre') }).click();
+
+        await expect(dialog.getByText(tekst('utfyllingModalIkkeValgt'))).toBeVisible();
+        await axeTestUtenDekoratøren(page, 'Modal uten valgt status');
+
+        await dialog.getByRole('button', { name: tekst('avbryt') }).click();
+        await expect(dialog).toBeHidden();
+        await expect(
+            page.getByText(
+                tekst('antallDagerRegistrert', { antall: 0, maks: meldekort.maksAntallDager }),
+            ),
+        ).toBeVisible();
+    });
+
+    test('Enter-tasten sender inn skjemaet i modalen', async ({ page }) => {
+        const dialog = page.getByRole('dialog');
+
+        await velgDagKnapper(page).first().click();
+        await expect(dialog).toBeVisible();
+
+        await radio(page, 'utfyllingValgSyk').focus();
+        await page.keyboard.press('Enter');
+        await expect(dialog.getByText(tekst('utfyllingModalIkkeValgt'))).toBeVisible();
+
+        await page.keyboard.press('Space');
+        await expect(radio(page, 'utfyllingValgSyk')).toBeChecked();
+        await page.keyboard.press('Enter');
+
+        await expect(dialog).toBeHidden();
+        await expect(page.getByText(tekst('statusSyk'), { exact: true })).toBeVisible();
+    });
+
+    test('Kan endre og nullstille en utfylt dag', async ({ page }) => {
+        const dialog = page.getByRole('dialog');
+        const endreKnapp = page.getByRole('button', { name: tekst('utfyllingPanelEndre') });
+
+        await velgStatusForNesteDag(page, 'utfyllingValgSyk');
+        await expect(endreKnapp).toHaveCount(1);
+
+        await endreKnapp.click();
+        await expect(radio(page, 'utfyllingValgSyk')).toBeChecked();
+        await radio(page, 'utfyllingValgLønnetArbeid').click();
+        await dialog.getByRole('button', { name: tekst('lagre') }).click();
+        await expect(dialog).toBeHidden();
+        await expect(
+            page.getByText(tekst('utfyllingStatusLønnetArbeid'), { exact: true }),
+        ).toBeVisible();
+
+        await endreKnapp.click();
+        await dialog.getByRole('button', { name: tekst('nullstill') }).click();
+        await expect(dialog).toBeHidden();
+        await expect(endreKnapp).toHaveCount(0);
+    });
+
+    test('Kan fylle ut fravær, lønn og deltakelse og gå til send-inn', async ({ page }) => {
+        await fyllUtSteg(page, { fravær: 2, lønn: 1, deltatt: 7 });
 
         await expect(knapp(page, 'sendInn')).toBeVisible();
-        await axeTestUtenDekoratøren(page, 'Send inn med fravær');
+        await axeTestUtenDekoratøren(page, 'Send inn med fravær og lønn');
     });
 
     test('Kan sende inn et meldekort', async ({ page }) => {
@@ -74,34 +182,24 @@ test.describe('Meldekort steg', () => {
         const innsendt = await sendInn(page);
 
         forventAntallDager(innsendt, { deltatt: 10, fravær: 0, lønn: 0, ikkeBesvart: 4 });
+        expect(innsendt.flyt).toBe('V2');
         await axeTestUtenDekoratøren(page, 'Kvittering etter innsending');
     });
 
-    test('Utfylt fravær fjernes om bruker velger at de ikke har hatt fravær', async ({ page }) => {
-        await fyllUtFraværSteg(page, 3);
+    test('Kan gå tilbake fra oppsummeringen og endre utfyllingen', async ({ page }) => {
+        await fyllUtSteg(page, { fravær: 3, lønn: 0, deltatt: 7 });
 
         await knapp(page, 'forrige').click();
-        await expect(page).toHaveURL(/fraver$/);
-        await radio(page, 'fraværHarHattFraværSvarNei').click();
+        await expect(page).toHaveURL(/fyll-ut$/);
+
+        const endreKnapp = page.getByRole('button', { name: tekst('utfyllingPanelEndre') });
+        for (let i = 0; i < 3; ++i) {
+            await endreKnapp.nth(i).click();
+            await radio(page, 'utfyllingValgDeltatt').click();
+            await knapp(page, 'lagre').click();
+            await expect(page.getByRole('dialog')).toBeHidden();
+        }
         await knapp(page, 'neste').click();
-
-        await fyllUtLønnSteg(page, 0);
-        await fyllUtDeltattSteg(page, 10);
-
-        const innsendt = await sendInn(page);
-        forventAntallDager(innsendt, { deltatt: 10, fravær: 0, lønn: 0, ikkeBesvart: 4 });
-    });
-
-    test('Utfylt lønn fjernes om bruker velger at de ikke har hatt lønn', async ({ page }) => {
-        await fyllUtFraværSteg(page, 0);
-        await fyllUtLønnSteg(page, 3);
-
-        await knapp(page, 'forrige').click();
-        await expect(page).toHaveURL(/lonn$/);
-        await radio(page, 'lønnHarMottattLønnSvarNei').click();
-        await knapp(page, 'neste').click();
-
-        await fyllUtDeltattSteg(page, 10);
 
         const innsendt = await sendInn(page);
         forventAntallDager(innsendt, { deltatt: 10, fravær: 0, lønn: 0, ikkeBesvart: 4 });
@@ -123,12 +221,13 @@ test.describe('kontroll av helg av meldekortet', () => {
             mockApi,
         }) => {
             const forventHelgedager = async () => {
-                await expect(page.getByText(ukedag)).toBeVisible();
+                await expect(page.getByText(ukedag, { exact: false }).first()).toBeVisible();
                 for (const helgedag of helgedager) {
+                    const helg = page.getByText(helgedag, { exact: false });
                     if (kanFylleUtHelg) {
-                        await expect(page.getByText(helgedag)).toBeVisible();
+                        await expect(helg.first()).toBeVisible();
                     } else {
-                        await expect(page.getByText(helgedag)).toBeHidden();
+                        await expect(helg).toHaveCount(0);
                     }
                 }
             };
@@ -137,23 +236,10 @@ test.describe('kontroll av helg av meldekortet', () => {
                 bruker: nyMeldekortBruker({ kanSendeInnHelgForMeldekort: kanFylleUtHelg }),
             });
 
-            await radio(page, 'fraværHarHattFraværSvarJa').click();
             await forventHelgedager();
-            await radio(page, 'fraværHarHattFraværSvarNei').click();
-            await knapp(page, 'neste').click();
-
-            await expect(page).toHaveURL(/lonn$/);
-            await radio(page, 'lønnHarMottattLønnSvarJa').click();
-            await forventHelgedager();
-            await radio(page, 'lønnHarMottattLønnSvarNei').click();
-            await knapp(page, 'neste').click();
-
-            await expect(page).toHaveURL(/deltakelse$/);
-            await forventHelgedager();
-            await knapp(page, 'neste').click();
+            await fyllUtSteg(page, { fravær: 0, lønn: 0, deltatt: meldekort.maksAntallDager });
 
             await expect(page).toHaveURL(/send-inn$/);
-            await forventHelgedager();
         });
     }
 });
@@ -176,7 +262,7 @@ test.describe('Send inn - feilmeldinger ved innsending', () => {
     const fyllUtOgSendInn = async (page: Page) => {
         await fyllUtSteg(page, { fravær: 0, lønn: 0, deltatt: 10 });
         await expect(page).toHaveURL(/send-inn$/);
-        await checkbox(page, 'oppsummeringBekrefter').click();
+        await checkbox(page, 'oppsummeringBekrefterRiktigeOpplysninger').click();
         await knapp(page, 'sendInn').click();
     };
 

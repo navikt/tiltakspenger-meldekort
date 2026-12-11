@@ -16,12 +16,6 @@ export type MeldekortUtfyllingState = {
         meldekortFraKlient: Meldekort | undefined,
         nåværendeSteg: MeldekortSteg,
     ) => void;
-    harHattFravær: boolean | null;
-    setHarHattFravær: (harHattFravær: boolean | null) => void;
-    harMottattLønn: boolean | null;
-    setHarMottattLønn: (harMottattLønn: boolean | null) => void;
-    visValideringsfeil: boolean | null;
-    setVisValideringsfeil: (visValideringsfeil: boolean | null) => void;
 };
 
 export const MeldekortUtfyllingContext = createContext<MeldekortUtfyllingState>(

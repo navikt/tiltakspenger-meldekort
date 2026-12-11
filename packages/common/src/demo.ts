@@ -5,12 +5,18 @@ export type DemoInnvilgelsesperiode = {
     tilOgMed: string;
     /** Antall dager per meldeperiode fra vedtaket. Uten verdi brukes 10. */
     antallDager?: number;
+    /** Gjør første meldeperiode til et innsendt meldekort, slik at meldekortet til utfylling er den neste. */
+    medInnsendtMeldekort?: boolean;
 };
 
-const cookieVerdiRegex = /^(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})(?:_(\d{1,2}))?$/;
+const medInnsendtMeldekortSuffiks = '_medInnsendt';
+
+const cookieVerdiRegex = /^(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})(?:_(\d{1,2}))?(_medInnsendt)?$/;
 
 export const serialiserDemoInnvilgelse = (periode: DemoInnvilgelsesperiode) =>
-    `${periode.fraOgMed}_${periode.tilOgMed}${periode.antallDager ? `_${periode.antallDager}` : ''}`;
+    `${periode.fraOgMed}_${periode.tilOgMed}${periode.antallDager ? `_${periode.antallDager}` : ''}${
+        periode.medInnsendtMeldekort ? medInnsendtMeldekortSuffiks : ''
+    }`;
 
 export const parseDemoInnvilgelse = (verdi: string): DemoInnvilgelsesperiode | null => {
     const match = cookieVerdiRegex.exec(verdi);
@@ -18,7 +24,7 @@ export const parseDemoInnvilgelse = (verdi: string): DemoInnvilgelsesperiode | n
         return null;
     }
 
-    const [, fraOgMed, tilOgMed, antallDagerTekst] = match;
+    const [, fraOgMed, tilOgMed, antallDagerTekst, medInnsendtMeldekort] = match;
     const antallDager = antallDagerTekst ? Number(antallDagerTekst) : undefined;
 
     // ISO-datoer sorterer leksikografisk, så strengsammenligning holder her
@@ -30,5 +36,5 @@ export const parseDemoInnvilgelse = (verdi: string): DemoInnvilgelsesperiode | n
         return null;
     }
 
-    return { fraOgMed, tilOgMed, antallDager };
+    return { fraOgMed, tilOgMed, antallDager, medInnsendtMeldekort: !!medInnsendtMeldekort };
 };

@@ -1,11 +1,10 @@
-import React, { useRef, useState } from 'react';
-import style from './Steg4_Oppsummering.module.css';
+import { useRef, useState } from 'react';
+import style from './Steg2_Oppsummering.module.css';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
-import { ErrorSummary, VStack } from '@navikt/ds-react';
+import { ErrorSummary } from '@navikt/ds-react';
 import { Infokort } from '@components/infokort/Infokort';
 import { BekreftelseCheckbox } from '@components/bekreftelse/BekreftelseCheckbox';
 import { Tekst } from '@components/tekst/Tekst';
-import { Kalender } from '@components/kalender/Kalender';
 import { TekstSegmenter } from '@components/tekst/TekstSegmenter';
 
 import { useRouting } from '@routing/useRouting';
@@ -14,13 +13,12 @@ import { MeldekortStegWrapper } from '@components/fyll-ut/MeldekortStegWrapper';
 import { getPath, getPathForMeldekortSteg, siteRoutePaths } from '@meldekort/common/siteRoutePaths';
 import { InternLenke } from '@components/lenke/InternLenke';
 import { MeldekortStegButtons } from '@components/fyll-ut/MeldekortStegButtons';
-import { PaperplaneIcon } from '@navikt/aksel-icons';
 import { antallDagerValidering } from '@utils/utfyllingValidering';
 import { useInitMeldekortSteg } from '@components/fyll-ut/useInitMeldekortSteg';
-import { OppsummeringError } from '@components/fyll-ut/steg-4-oppsummering/OppsummeringError';
+import { OppsummeringError } from '@components/fyll-ut/steg-2-oppsummering/OppsummeringError';
 import { TeksterProps, TekstId } from '@tekster/typer';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
-import { DagerUtfyltTeller } from '../dager-utfylt-teller/DagerUtfyltTeller';
+import { OppsummeringPanel } from './oppsummering-panel/OppsummeringPanel';
 import { ErrorCodes, useApiClient } from '@utils/apiClient';
 import { useSpråk } from '@context/språk/useSpråk';
 import { MeldekortUtfyltDTO } from '@meldekort/common/typer/BrukersMeldekortUtfylling';
@@ -81,23 +79,14 @@ const innsendingFeilLenke = (kode?: string): InnsendingFeilLenke | null => {
     }
 };
 
-export const Steg4_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProps) => {
+export const Steg2_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProps) => {
     const { base, navigate } = useRouting();
-    const {
-        meldekortUtfylling,
-        setMeldekortSteg,
-        harHattFravær,
-        setHarHattFravær,
-        harMottattLønn,
-        setHarMottattLønn,
-        visValideringsfeil,
-        setVisValideringsfeil,
-    } = useMeldekortUtfylling();
+    const { meldekortUtfylling, setMeldekortSteg } = useMeldekortUtfylling();
     const { valgtSpråk } = useSpråk();
     const varselRef = useRef<HTMLDivElement>(null);
+    const errorRef = useRef<HTMLDivElement>(null);
     const [harBekreftet, setHarBekreftet] = useState(false);
-
-    const errorRef = React.useRef<HTMLDivElement>(null);
+    const [visValideringsfeil, setVisValideringsfeil] = useState(false);
     const [errors, setErrors] = useState<ErrorSummaryItem[]>([]);
 
     useInitMeldekortSteg(brukersMeldekort, 'oppsummering');
@@ -105,27 +94,25 @@ export const Steg4_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
     const apiClient = useApiClient({ url: `${base}/api/send-inn`, method: 'POST' });
 
     if (!meldekortUtfylling) return;
-    const {
-        harIngenDagerMedFravær,
-        harIngenDagerMedLønn,
-        harIngenDagerBesvart,
-        harForMangeDagerBesvart,
-        harForFaDagerBesvart,
-    } = antallDagerValidering(brukersMeldekort, meldekortUtfylling);
 
-    const kanIkkeSendeInnPgaFravær = harIngenDagerMedFravær && harHattFravær;
-    const kanIkkeSendeInnPgaLønn = harIngenDagerMedLønn && harMottattLønn;
+    const { harIngenDagerBesvart, harForMangeDagerBesvart, harForFaDagerBesvart } =
+        antallDagerValidering(brukersMeldekort, meldekortUtfylling);
+
+    const tilbakeTilUtfylling = () => {
+        setMeldekortSteg('utfylling');
+        navigate(getPathForMeldekortSteg('utfylling', meldekortUtfylling.id));
+    };
 
     const sendInn = () => {
         setMeldekortSteg('kvittering');
         apiClient.callApi({
-            body: { ...meldekortUtfylling, locale: valgtSpråk } satisfies MeldekortUtfyltDTO,
+            body: {
+                ...meldekortUtfylling,
+                locale: valgtSpråk,
+                flyt: 'V2',
+            } satisfies MeldekortUtfyltDTO,
             onSuccess: () => {
-                setVisValideringsfeil(null);
-                setHarHattFravær(null);
-                setHarMottattLønn(null);
-
-                navigate(getPathForMeldekortSteg('kvittering', meldekortUtfylling!.id));
+                navigate(getPathForMeldekortSteg('kvittering', meldekortUtfylling.id));
             },
             onError: () => {
                 setMeldekortSteg('oppsummering');
@@ -134,136 +121,47 @@ export const Steg4_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
         });
     };
 
-    const redirectTilFraværSteg = () => {
-        setMeldekortSteg('fravær');
-        navigate(getPathForMeldekortSteg('fravær', meldekortUtfylling.id));
-    };
-
-    const redirectTilLønnSteg = () => {
-        setMeldekortSteg('lønn');
-        navigate(getPathForMeldekortSteg('lønn', meldekortUtfylling.id));
-    };
-
-    const redirectTilDeltakelseSteg = () => {
-        setMeldekortSteg('deltatt');
-        navigate(getPathForMeldekortSteg('deltatt', meldekortUtfylling.id));
-    };
-
     const validerMeldekortUtfylling = () => {
-        const currentValidationErrors: ErrorSummaryItem[] = [];
+        const valideringsfeil: ErrorSummaryItem[] = [];
+        const maks = brukersMeldekort.maksAntallDager;
 
         if (harIngenDagerBesvart) {
-            currentValidationErrors.push({
-                onClick: () => {
-                    if (harHattFravær || harHattFravær === null) {
-                        redirectTilFraværSteg();
-                        return;
-                    }
-                    if (harMottattLønn || harMottattLønn === null) {
-                        redirectTilLønnSteg();
-                        return;
-                    }
-                    redirectTilDeltakelseSteg();
-                },
+            valideringsfeil.push({
+                onClick: tilbakeTilUtfylling,
                 tekst: { id: 'ingenDagerFyltUt' },
             });
-        }
-        if (harForMangeDagerBesvart) {
-            currentValidationErrors.push({
-                onClick: () => {
-                    if (harHattFravær || harHattFravær === null) {
-                        redirectTilFraværSteg();
-                        return;
-                    }
-                    if (harMottattLønn || harMottattLønn === null) {
-                        redirectTilLønnSteg();
-                        return;
-                    }
-                    redirectTilDeltakelseSteg();
-                },
-                tekst: {
-                    id: 'forMangeDagerEnkel',
-                    resolverProps: { maks: brukersMeldekort.maksAntallDager },
-                },
+        } else if (harForMangeDagerBesvart) {
+            valideringsfeil.push({
+                onClick: tilbakeTilUtfylling,
+                tekst: { id: 'forMangeDagerEnkel', resolverProps: { maks } },
+            });
+        } else if (harForFaDagerBesvart) {
+            // Backend krever foreløpig at alle dagene er fylt ut når alle dagene gir rett
+            valideringsfeil.push({
+                onClick: tilbakeTilUtfylling,
+                tekst: { id: 'forFaDagerEnkel', resolverProps: { maks } },
             });
         }
-        if (harForFaDagerBesvart) {
-            currentValidationErrors.push({
-                onClick: () => {
-                    if (harHattFravær || harHattFravær === null) {
-                        redirectTilFraværSteg();
-                        return;
-                    }
-                    if (harMottattLønn || harMottattLønn === null) {
-                        redirectTilLønnSteg();
-                        return;
-                    }
-                    redirectTilDeltakelseSteg();
-                },
-                tekst: {
-                    id: 'forFaDagerEnkel',
-                    resolverProps: { maks: brukersMeldekort.maksAntallDager },
-                },
-            });
-        }
-        if (harHattFravær === null) {
-            currentValidationErrors.push({
-                onClick: redirectTilFraværSteg,
-                tekst: { id: 'fraværSpørsmålIkkeValgt' },
-            });
-        }
-        if (harMottattLønn === null) {
-            currentValidationErrors.push({
-                onClick: redirectTilLønnSteg,
-                tekst: { id: 'lønnSpørsmålIkkeValgt' },
-            });
-        }
-        if (kanIkkeSendeInnPgaFravær) {
-            currentValidationErrors.push({
-                onClick: redirectTilFraværSteg,
-                tekst: { id: 'oppsummeringIngenDagerMedFravær' },
-            });
-        }
-        if (kanIkkeSendeInnPgaLønn) {
-            currentValidationErrors.push({
-                onClick: redirectTilLønnSteg,
-                tekst: { id: 'oppsummeringIngenDagerMedLønn' },
-            });
-        }
-        setErrors(currentValidationErrors);
-        return currentValidationErrors;
+
+        setErrors(valideringsfeil);
+        return valideringsfeil;
     };
 
     return (
-        <MeldekortStegWrapper>
-            <Tekst id="oppsummeringIngress" />
-            <Infokort variant={'info'} className={style.varsel}>
-                <TekstSegmenter id={'oppsummeringIkkeSendtEnnå'} />
-            </Infokort>
-            <Kalender
-                meldekort={meldekortUtfylling}
-                steg={'oppsummering'}
-                kanFylleUtHelg={kanFylleUtHelg}
-            />
-            <VStack gap="space-8">
-                <DagerUtfyltTeller
-                    brukersMeldekort={brukersMeldekort}
-                    meldekortUtfylling={meldekortUtfylling}
-                    className={style.teller}
-                    ref={varselRef}
-                    ikkeVisDagTeller={true}
-                />
+        <MeldekortStegWrapper periodeUnderStegtittel>
+            <OppsummeringPanel meldekort={meldekortUtfylling} kanFylleUtHelg={kanFylleUtHelg} />
+            <div className={style.bekreftelse}>
                 <BekreftelseCheckbox
                     id={'bekreft'}
                     onChange={setHarBekreftet}
                     checked={harBekreftet}
-                    label={<Tekst id={'oppsummeringBekrefter'} />}
+                    label={<Tekst id={'oppsummeringBekrefterRiktigeOpplysninger'} />}
                     error={
                         !harBekreftet &&
                         visValideringsfeil && <Tekst id={'oppsummeringBekrefterFeil'} />
                     }
                 />
-            </VStack>
+            </div>
             {apiClient.apiStatus === 'error' && apiClient.response?.status === 'error' && (
                 <Infokort variant={'feil'} className={style.varsel} ref={varselRef} tabIndex={-1}>
                     <TekstSegmenter
@@ -300,26 +198,18 @@ export const Steg4_Oppsummering = ({ brukersMeldekort, kanFylleUtHelg }: SSRProp
                         return false;
                     }
 
-                    const currentValidationErrors = validerMeldekortUtfylling();
-
-                    if (currentValidationErrors.length > 0) {
+                    if (validerMeldekortUtfylling().length > 0) {
                         setVisValideringsfeil(true);
-                        errorRef.current?.focus();
+                        setTimeout(() => errorRef.current?.focus());
                         return false;
                     }
+
                     sendInn();
                     return true;
                 }}
                 nesteButtonTekst={'sendInn'}
-                nesteButtonIcon={<PaperplaneIcon fontSize="1.5rem" aria-hidden />}
                 nesteButtonLoading={apiClient.apiStatus === 'loading'}
-                onForrigeClick={() => {
-                    navigate(getPathForMeldekortSteg('deltatt', meldekortUtfylling.id));
-                }}
-                onAvbrytClick={() => {
-                    setMeldekortSteg('fravær');
-                    navigate(getPath(siteRoutePaths.forside));
-                }}
+                onForrigeClick={tilbakeTilUtfylling}
             />
         </MeldekortStegWrapper>
     );

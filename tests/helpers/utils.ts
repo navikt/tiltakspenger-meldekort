@@ -49,6 +49,9 @@ export const axeTestUtenDekoratøren = async (page: Page, failMsg: string) => {
         .disableRules(['svg-img-alt'])
         .exclude('#decorator-header')
         .exclude('#decorator-footer')
+        // Firefoxen i Playwright 1.65 krasjer når axe leser ariaLabelledByElements på ikonet i Aksels lukkeknapp
+        // for dialoger, etter at musepekeren har vært over en knapp i dialogen. Kan fjernes når det er fikset.
+        .exclude('.aksel-dialog__close-button')
         .analyze();
 
     expect(result.violations.length, {
