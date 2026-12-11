@@ -53,6 +53,9 @@ export const teksterNb = {
     ],
     forsideBekrefter: 'Jeg bekrefter at jeg vil fylle ut meldekortet så riktig som jeg kan',
     forsideBekrefterFeil: 'Du må bekrefte for å gå videre',
+    forsideVedlikeholdTittel: 'Meldekortet er nede for teknisk vedlikehold',
+    forsideVedlikeholdTekst:
+        'Prøv igjen litt senere. Meldekortet er forventet å være tilbake omtrent kl. 7:15',
     forsideSeOgEndre: 'Se meldekort du har sendt inn tidligere.',
     forsideIngenMeldekortSoknadUnderBehandling:
         'Du har ikke fått noen meldekort enda fordi Nav ikke er ferdig med å behandle søknaden din. ',

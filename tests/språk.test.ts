@@ -19,7 +19,7 @@ const radio = (page: Page, locale: TeksterLocale, id: TekstId) =>
     page.getByRole('radio', { name: tekstPå(locale, id) });
 
 const forventSpråk = async (page: Page, locale: TeksterLocale) => {
-    await expect(knapp(page, locale, 'startUtfylling')).toBeVisible();
+    await expect(page.getByText(tekstPå(locale, 'forsideVedlikeholdTittel'))).toBeVisible();
     await expect(dekoratørensValgteSpråk(page)).toHaveAttribute('data-locale', locale);
 };
 
@@ -51,8 +51,8 @@ test.describe('Språket bestemmes av URL-en', () => {
             const html = await (await page.request.get(`${testsBaseUrl}${path}`)).text();
             const annetSpråk = locale === 'nb' ? 'en' : 'nb';
 
-            expect(html).toContain(tekstPå(locale, 'startUtfylling'));
-            expect(html).not.toContain(tekstPå(annetSpråk, 'startUtfylling'));
+            expect(html).toContain(tekstPå(locale, 'forsideVedlikeholdTittel'));
+            expect(html).not.toContain(tekstPå(annetSpråk, 'forsideVedlikeholdTittel'));
         });
 
         test(`${path} gir ${locale} i både innhold og dekoratør`, async ({ page }) => {
@@ -138,10 +138,7 @@ test.describe('Nettleserhistorikk', () => {
 
 test.describe('Navigering i appen beholder språket', () => {
     test('knapper i utfyllingen', async ({ page }) => {
-        await gåTil(page, '/en');
-
-        await page.getByRole('checkbox', { name: tekstPå('en', 'forsideBekrefter') }).click();
-        await knapp(page, 'en', 'startUtfylling').click();
+        await gåTil(page, `/${meldekort.id}/fraver/en`);
         await expect(page).toHaveURL(`${testsBaseUrl}/${meldekort.id}/fraver/en`);
 
         await radio(page, 'en', 'fraværHarHattFraværSvarNei').click();
