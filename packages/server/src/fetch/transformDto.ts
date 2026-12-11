@@ -22,7 +22,6 @@ export const tilMeldekortBruker = (dto: MeldekortBrukerDTO): MeldekortBruker => 
                   : undefined,
               harSoknadUnderBehandling: dto.harSoknadUnderBehandling,
               kanSendeInnHelgForMeldekort: dto.kanSendeInnHelgForMeldekort,
-              navn: dto.navn ?? null,
           }
         : {
               harSak: false,

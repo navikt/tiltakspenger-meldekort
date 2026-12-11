@@ -46,7 +46,6 @@ export const teksterEn = {
 
     sideTittel: 'Employment status form for employment scheme benefits',
     forsideHilsen: 'Hi!',
-    forsideHilsenMedNavn: ({ navn }: { navn: string }) => `Hi, ${navn}!`,
     forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
         `Employment status form for weeks ${uke1} and ${uke2}`,
     forsideRiktigeOpplysningerTittel: 'Thank you for being honest',
@@ -60,6 +59,8 @@ export const teksterEn = {
     ],
     forsideBekrefterFeil: 'You must confirm to proceed.',
     forsideSeOgEndre: 'See previous employment status forms.',
+    forsideNyUtfyllingInfo:
+        'We have made it easier to fill out the employment status form. You answer the same questions as before, but in a single step.',
     forsideIngenMeldekortSoknadUnderBehandling:
         'You have not received any employment status forms yet because Nav has not finished processing your application. ',
     forsideIngenMeldekort: 'You have no employment status forms ready for submission. ',

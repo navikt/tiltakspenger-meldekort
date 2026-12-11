@@ -46,7 +46,6 @@ export const teksterNb = {
 
     sideTittel: 'Meldekort for tiltakspenger',
     forsideHilsen: 'Hei!',
-    forsideHilsenMedNavn: ({ navn }: { navn: string }) => `Hei, ${navn}!`,
     forsideMeldekortTittel: ({ uke1, uke2 }: { uke1: number; uke2: number }) =>
         `Meldekort for uke ${uke1} og ${uke2}`,
     forsideRiktigeOpplysningerTittel: 'Takk for at du er ærlig',
@@ -60,6 +59,8 @@ export const teksterNb = {
     ],
     forsideBekrefterFeil: 'Du må bekrefte for å gå videre',
     forsideSeOgEndre: 'Se meldekort du har sendt inn tidligere.',
+    forsideNyUtfyllingInfo:
+        'Vi har gjort det enklere å fylle ut meldekortet. Du må besvare det samme som før, men i ett enkelt steg.',
     forsideIngenMeldekortSoknadUnderBehandling:
         'Du har ikke fått noen meldekort enda fordi Nav ikke er ferdig med å behandle søknaden din. ',
     forsideIngenMeldekort: 'Du har ingen meldekort klare til innsending. ',

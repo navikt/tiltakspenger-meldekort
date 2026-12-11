@@ -349,5 +349,4 @@ const mockMeldekortBruker = (tilstand: DemoTilstand): MeldekortBrukerDTO => ({
     forrigeMeldekort: tilstand.forrigeMeldekort ?? undefined,
     harSoknadUnderBehandling: false,
     kanSendeInnHelgForMeldekort: false,
-    navn: { fornavn: 'Ola', mellomnavn: null, etternavn: 'Nordmann' },
 });

@@ -1,4 +1,4 @@
-import { BrukerNavn, MeldekortBrukerMedSak } from '@meldekort/common/typer/meldekort-bruker';
+import { MeldekortBrukerMedSak } from '@meldekort/common/typer/meldekort-bruker';
 import { TekstSegmenter } from '@components/tekst/TekstSegmenter';
 import { IkkeKlarTilUtfylling } from '@components/forside/ikke-klar-til-utfylling/IkkeKlarTilUtfylling';
 import { TilUtfylling } from '@components/forside/til-utfylling/TilUtfylling';
@@ -10,6 +10,7 @@ import { MeldekortStatus } from '@meldekort/common/typer/MeldekortBruker';
 import { EksternLenke } from '@components/lenke/EksternLenke';
 import { useSpråk } from '@context/språk/useSpråk';
 import { formatterDatoNumerisk } from '@utils/datetime';
+import { Infokort } from '@components/infokort/Infokort';
 
 import style from './Forside.module.css';
 
@@ -18,7 +19,7 @@ type Props = {
 };
 
 export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
-    const { nesteMeldekort, navn } = meldekortBruker;
+    const { nesteMeldekort } = meldekortBruker;
     const { getTekstForSpråk, valgtSpråk } = useSpråk();
 
     const meldekortTilUtfylling =
@@ -28,14 +29,7 @@ export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
         <>
             <GuidePanel poster={true} className={style.guide}>
                 <BodyShort size={'large'} weight={'semibold'} spacing={true}>
-                    {navn ? (
-                        <Tekst
-                            id={'forsideHilsenMedNavn'}
-                            resolverProps={{ navn: fulltNavn(navn) }}
-                        />
-                    ) : (
-                        <Tekst id={'forsideHilsen'} />
-                    )}
+                    <Tekst id={'forsideHilsen'} />
                 </BodyShort>
                 <EksternLenke href={'https://www.nav.no/kontaktoss'}>
                     {getTekstForSpråk({ id: 'forsideGuidePanelLenkeTekst' })}
@@ -74,9 +68,10 @@ export const ForsideBrukerMedSak = ({ meldekortBruker }: Props) => {
             >
                 <Tekst id={'forsideSeOgEndre'} />
             </InternLenke>
+
+            <Infokort variant={'info'} className={style.nyUtfylling}>
+                <Tekst id={'forsideNyUtfyllingInfo'} />
+            </Infokort>
         </>
     );
 };
-
-const fulltNavn = ({ fornavn, mellomnavn, etternavn }: BrukerNavn) =>
-    [fornavn, mellomnavn, etternavn].filter(Boolean).join(' ');

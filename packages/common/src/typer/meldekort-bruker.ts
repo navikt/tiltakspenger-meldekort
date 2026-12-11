@@ -6,12 +6,6 @@ export enum ArenaMeldekortStatus {
     UKJENT = 'UKJENT',
 }
 
-export type BrukerNavn = {
-    fornavn: string;
-    mellomnavn?: string | null;
-    etternavn: string;
-};
-
 export type MeldekortBrukerDTO = MeldekortBrukerMedSak | MeldekortBrukerUtenSak;
 
 export type MeldekortBrukerMedSak = {
@@ -21,7 +15,6 @@ export type MeldekortBrukerMedSak = {
     forrigeMeldekort?: Meldekort;
     harSoknadUnderBehandling: boolean;
     kanSendeInnHelgForMeldekort: boolean;
-    navn?: BrukerNavn | null;
 };
 
 export type MeldekortBrukerUtenSak = {
