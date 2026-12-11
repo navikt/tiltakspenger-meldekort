@@ -35,14 +35,14 @@ export const teksterEn = {
         `You have filled out too few days. Go back and add days so that you have exactly ${days(maks)}.`,
     forFaDagerTittel: 'You must answer for all the days',
     forFaDagerVarsel: ({ antall, maks }: { antall: number; maks: number }) =>
-        `You are entitled to benefits for ${days(maks)} in these two weeks, but have only answered for ${antall}. Answer for ${days(maks - antall)} more, and you can submit the employment status form.`,
+        `You can get benefits for ${days(maks)} in these two weeks, but you have only answered for ${antall}. Answer for ${days(maks - antall)} more to submit the form.`,
     ingenDagerFyltUt: 'You must select at least one day with absence, paid work or participation.',
     antallTiltaksdager: ({ antall }: { antall: number }) =>
         `You have ${days(antall)} with employment scheme activities in this period.`,
     antallDagerRegistrert: ({ antall, maks }: { antall: number; maks: number }) =>
         `${antall} of ${days(maks)} reported`,
     forMangeDagerBesvart: ({ maks }: { maks: number }) =>
-        `Even if you participated on more days, you can only receive benefits for ${days(maks)} in this period. Remove days so that you have filled out exactly ${days(maks)}.`,
+        `Even if you participated on more days, you can only get benefits for ${days(maks)} in this period. Remove days so that you have filled out exactly ${days(maks)}.`,
 
     sideTittel: 'Employment status form for employment scheme benefits',
     forsideHilsen: 'Hi!',
@@ -51,13 +51,12 @@ export const teksterEn = {
         `Employment status form for weeks ${uke1} and ${uke2}`,
     forsideRiktigeOpplysningerTittel: 'Thank you for being honest',
     forsideRiktigeOpplysningerTekst: 'It is important that you give us correct information.',
-    forsideRiktigeOpplysningerLenke:
-        'Read more about the importance of giving correct information.',
+    forsideRiktigeOpplysningerLenke: 'Read more about why you must give correct information.',
     forsideGuidePanelLenkeTekst:
-        'Please contact Nav if you are not sure how to fill out the employment status form.',
+        'Contact Nav if you are not sure how to fill out the employment status form.',
     forsideIngress: [
-        'To receive employment scheme benefits, all scheme participants must submit an employment status form every 14 days. We use this information to calculate your employment scheme benefits. The payment is normally processed automatically.',
-        'We share the information you provide in the employment status form with other systems within Nav because this information is relevant for the follow-up you receive from Nav.',
+        'To get employment scheme benefits, you must submit an employment status form every 14 days. We use this information to calculate your payment. Payments are usually processed automatically.',
+        'We share the information from your form with other systems in Nav because it is used for the follow-up you get from Nav.',
     ],
     forsideBekrefterFeil: 'You must confirm to proceed.',
     forsideSeOgEndre: 'See previous employment status forms.',
@@ -80,36 +79,36 @@ export const teksterEn = {
         `${fraOgMed} to ${tilOgMed}`,
 
     fraværHjelpLesMerSykListe: [
-        'Please select “sick” if you were too sick to participate in the employment scheme activity. You may be entitled to employment scheme benefits when you are sick. It is therefore very important that you specify this on the form.',
-        'You will be paid the full benefit for the first 3 days you are sick. If you are sick for more than 3 days, you will receive 75 percent of the full benefit payment for the rest of the employer liability period. An employer liability period is a total of 16 business days.',
-        'You need a medical certificate in order to be entitled to employment scheme benefits beyond 3 days.',
+        'Select “own illness” if you were too sick to take part in the employment scheme. You can still get benefits when you are sick, so it is important to report this.',
+        'You get full payment for the first 3 days you are sick. If you are sick for more than 3 days, you get 75 percent of full payment for the rest of the first 16 working days (the employer liability period).',
+        'You need a doctor’s note (medical certificate) to get benefits for more than 3 days.',
     ],
 
     fraværHjelpLesMerSyktBarnListe: [
-        'Please select “sick child or sick child carer” if you were unable to participate because your child or your child carer was sick.',
-        'The same rules apply when your child or child carer is sick as when you are sick. This means you are entitled to full payment for the first 3 days and then 75 percent for the rest of the employer liability period.',
-        'You must submit a medical certificate for your child or a certificate from your child carer from day 4 in order to be entitled to employment scheme benefits beyond 3 days.',
+        'Select “sick child or sick child carer” if you could not take part because your child or child carer was sick.',
+        'The same rules apply as when you are sick yourself. You get full payment for the first 3 days, and 75 percent for the rest of the first 16 working days (the employer liability period).',
+        'From day 4, you must send a doctor’s note for your child, or a note from your child carer, to get benefits for more than 3 days.',
     ],
 
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeStart: [
-        'You should choose this option if Nav has approved your absence from the programme on this day due to:',
+        'Select this option if Nav has approved your absence from the programme on this day because of:',
     ],
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeÅrsaker: [
         'a job interview',
-        'appointments with public support services',
-        'a funeral or memorial service for an immediate family member',
-        'other strong welfare reasons',
+        'an appointment with public health or support services',
+        'a funeral or memorial service for close family',
+        'other serious personal or family reasons (strong welfare reasons)',
     ],
     fraværHjelpLesMerSterkeVelferdsgrunnerEllerJobbintervjuListeSlutt: [
         'Only your Nav counsellor can approve the absence — not the programme provider.',
     ],
 
     fraværHjelpLesMerFraværAnnetListe: [
-        'Please select “other absence” if you were absent for all or part of a day with employment scheme activities.',
-        'Please select “other absence” if you do not attend the agreed programme or activity, or if you do not participate in other activities that have been agreed with Nav.',
-        'Please select “other absence” if you worked instead of participating in employment scheme activities. For example: Your agreed employment scheme participation is from 09:00 to 15:00, and you worked from 09:00 to 10:00 instead of participating in employment scheme activities for the full agreed time.',
-        'Please select “other absence” if you took time off/went on holiday outside of the scheduled holiday periods for the employment scheme.',
-        'Please select “other absence” if you are waiting for approval of your absence. You can always change your employment status form later after your Nav counsellor has approved your absence.',
+        'You were absent for all or part of a scheme day.',
+        'You did not attend the agreed programme or activity, or did not do other activities agreed with Nav.',
+        'You worked instead of taking part in the scheme. Example: Your agreed time is 09:00–15:00, and you worked 09:00–10:00 instead of attending for the full agreed time.',
+        'You took time off or went on holiday outside the scheduled holiday periods.',
+        'You are waiting for Nav to approve your absence. You can change the form later once your Nav counsellor has approved it.',
     ],
 
     utfyllingTittel: 'Fill out the employment status form',
@@ -134,10 +133,10 @@ export const teksterEn = {
     utfyllingModalIkkeValgt: 'You must select what you did on this day.',
     utfyllingValgDeltatt: 'Participated',
     utfyllingValgDeltattBeskrivelse:
-        'You participated in the employment scheme as agreed. Remember that self-directed activities that are part of the employment scheme should be reported as participated.',
+        'You took part in the employment scheme as agreed. Self-directed activities that are part of the scheme also count as participated.',
     utfyllingValgDeltattLesMer: 'When do I select “participated”?',
     utfyllingValgDeltattLesMerListe: [
-        'Please select “participated” if you participated in the employment scheme as agreed. This also applies to days when you carried out agreed self-directed activities as part of the employment scheme.',
+        'Select “participated” if you took part in the scheme as agreed. This includes days when you did agreed self-directed activities as part of the scheme.',
     ],
     utfyllingValgSyk: 'Absence due to own illness',
     utfyllingValgSykBeskrivelse:
@@ -147,33 +146,33 @@ export const teksterEn = {
     utfyllingValgSyktBarnLesMer: 'When do I select “sick child or sick child carer”?',
     utfyllingValgAnnetFravær: 'Other absence',
     utfyllingValgAnnetFraværBeskrivelse:
-        'You were absent for all or part of the day, or did not carry out the agreed activity.',
+        'You were absent for all or part of the day, or did not do the agreed activity.',
     utfyllingValgAnnetFraværLesMer: 'When do I select “other absence”?',
     utfyllingValgAnnetFraværLesMerListe: [
-        'Please select “other absence” if you were absent for all or part of a day with employment scheme activities.',
-        'Please select “other absence” if you did not carry out the agreed activity or self-directed activity that is part of the employment scheme.',
-        'Please select “other absence” if you worked instead of participating in employment scheme activities. For example: Your agreed employment scheme participation is from 09:00 to 15:00, and you worked from 09:00 to 10:00 instead of participating in employment scheme activities for the full agreed time.',
-        'Please select “other absence” if you took time off/went on holiday outside of the scheduled holiday periods for the employment scheme.',
-        'Please select “other absence” if you are waiting for approval of your absence. You can always change your employment status form later after your Nav counsellor has approved your absence.',
+        'You were absent for all or part of a scheme day.',
+        'You did not do the agreed activity or self-directed activity that is part of the scheme.',
+        'You worked instead of taking part in the scheme. Example: Your agreed time is 09:00–15:00, and you worked 09:00–10:00 instead of attending for the full agreed time.',
+        'You took time off or went on holiday outside the scheduled holiday periods.',
+        'You are waiting for Nav to approve your absence. You can change the form later once your Nav counsellor has approved it.',
     ],
     utfyllingValgLønnetArbeid:
         'Paid work as part of the employment scheme (not employment scheme benefits)',
     utfyllingValgLønnetArbeidBeskrivelse:
-        'You have been in paid work for an employer, and the paid employment is part of the employment scheme.',
+        'You did paid work for an employer, and this job is part of your employment scheme.',
     utfyllingValgLønnetArbeidLesMer: 'When do I select “paid work”?',
     utfyllingValgLønnetArbeidLesMerListe: [
-        'You participate in a follow-up scheme and your counsellor in the scheme supports you in the paid job. This means you have paid work as part of the follow-up in your employment scheme.',
+        'You are in a follow-up scheme, and your counsellor supports you in your paid job. This means the paid work is part of your scheme.',
     ],
     utfyllingValgLønnetArbeidLesMerEksempel: 'Examples:',
     utfyllingValgLønnetArbeidLesMerEksempelListe: [
-        'You participate in the employment scheme “Oppfølging” or “Arbeid med støtte”. The scheme includes in-person meetings, but mostly self-directed activities. You have been given paid work 2 days a week and work both day and evening. Your counsellor in the scheme supports you in the job. The work is therefore part of the follow-up in your employment scheme. You are therefore not entitled to employment scheme benefits for the days with paid work, regardless of whether the work is carried out during the day or in the evening.',
-        'You receive regular pay for the time you participate in the employment scheme, for example from the employer where you carry out work training.',
-        'You are in vocational education and training and have started paid work as an apprentice. You must select “paid work as part of the employment scheme” on the days you receive apprentice pay.',
+        'You are in the scheme “Oppfølging” or “Arbeid med støtte”. The scheme includes in-person meetings, but mostly self-directed activities. You have paid work 2 days a week, working both day and evening, and your counsellor supports you in the job. The work is part of your scheme. You cannot get employment scheme benefits for days you do paid work, even if you work in the evening.',
+        'You get regular pay for the time you take part in the scheme, for example from the employer where you do work training.',
+        'You are in vocational training and have started paid work as an apprentice. Select “paid work as part of the employment scheme” on the days you get apprentice pay.',
     ],
     utfyllingValgSterkeVelferdsgrunnerEllerJobbintervju:
         'Approved absence due to strong welfare reasons or job interview',
     utfyllingValgSterkeVelferdsgrunnerEllerJobbintervjuBeskrivelse:
-        'You have had absence approved by your counsellor at the Nav office, for example due to a doctor’s appointment, a funeral, illness in your immediate family or a job interview.',
+        'Your Nav counsellor has approved your absence, for example for a doctor’s appointment, a funeral, illness in your close family, or a job interview.',
     utfyllingValgSterkeVelferdsgrunnerEllerJobbintervjuLesMer:
         'When do I select “strong welfare reasons or job interview”?',
 
@@ -195,10 +194,10 @@ export const teksterEn = {
         `Change ${felt.replace(/:$/, '').toLowerCase()}`,
     oppsummeringBekrefterRiktigeOpplysninger: 'I confirm that I have provided correct information.',
     oppsummeringBekrefter: 'I confirm that the above information is correct.',
-    oppsummeringBekrefterFeil: 'You must confirm in order to submit the employment status form.',
+    oppsummeringBekrefterFeil: 'You must confirm before you can submit the form.',
     oppsummeringInnsendingFeilet: [
-        'Something went wrong when submitting the employment status form. You can try again.',
-        'If the problem continues, please contact your counsellor.',
+        'Something went wrong when submitting the form. You can try again.',
+        'If the problem continues, contact your counsellor.',
     ],
 
     // Spesifikke feilmeldinger når en bruker sender inn et meldekort (førstgangsinnsending)
@@ -208,19 +207,19 @@ export const teksterEn = {
     ],
     innsendingFeiletMeldekortUtdatert: [
         'This employment status form is no longer valid because a newer version is available.',
-        'Please go back to the start page and submit the newest form.',
+        'Go back to the start page and submit the newest form.',
     ],
     innsendingFeiletIkkeKlart: [
         'The employment status form is not ready for submission yet.',
-        'Please wait a moment and try again. If the problem continues, contact your counsellor.',
+        'Wait a moment and try again. If the problem continues, contact your counsellor.',
     ],
     innsendingFeiletFantIkkeMeldekort: [
         'We could not find the employment status form you are trying to submit.',
-        'Please go back to the start page and try again. If the problem continues, contact your counsellor.',
+        'Go back to the start page and try again. If the problem continues, contact your counsellor.',
     ],
     innsendingFeiletTekniskFeil: [
-        'A technical error occurred, and the employment status form was not submitted.',
-        'Please try again shortly. If the problem continues, contact your counsellor.',
+        'A technical error occurred, and the form was not submitted.',
+        'Try again in a few minutes. If the problem continues, contact your counsellor.',
     ],
     tilbakeTilOversikten: 'Go to the start page',
     tilInnsendteMeldekort: 'Go to submitted employment status forms',
@@ -228,9 +227,9 @@ export const teksterEn = {
     kvitteringTittel: 'Summary',
     kvitteringTilbake: 'Back to the employment status form start page',
     kvittering: [
-        'The employment status form was submitted to Nav.',
-        'The payment will normally be processed automatically, and you will receive the money within three working days.',
-        'If you have absences that must be approved by Nav, or if we need documentation from you, the payment may be processed manually by a caseworker, and it may take a bit longer before you receive the money.',
+        'Your employment status form has been sent to Nav.',
+        'Payments are usually processed automatically, and you will get the money within 3 working days.',
+        'If Nav needs to approve your absence, or if we need documents from you, a caseworker may handle your payment manually. It may then take a bit longer before you get the money.',
     ],
 
     tilbakeTilOversiktForNyKorrigering: 'Return to the start page to start a new edit',
@@ -280,9 +279,9 @@ export const teksterEn = {
     korrigeringTittel: 'Edit employment status form',
     korrigeringBeskrivelseIngress: 'How to edit your employment status form',
     korrigeringBeskrivelse:
-        'Below, you can see what you previously registered in the employment status form. Update the selections on the days where the information is incorrect. After you submit the changes, they will be processed before any adjustments are made to your payment.',
+        'Below, you can see what you reported before. Change the days where the information is wrong. After you submit, Nav will review your changes before making any adjustment to your payment.',
     korrigeringOppdatertAlert:
-        'Your employment status form has been updated. The employment status form now contains the latest information registered. Verify that this is correct, or change the selections on the days that were registered incorrectly.',
+        'Your form has been updated with the latest information. Check that everything is right, or change any days that are wrong.',
     korrigeringSendMeldekortet: 'Submit the employment status form',
     korrigeringDagIngenEndring: 'no change',
     korrigeringDagIkkeEndret: 'Not changed',
@@ -297,30 +296,29 @@ export const teksterEn = {
     korrigeringIkkeSendt: 'The employment status form has not been submitted.',
     korrigeringOppsummering: 'Summary of edited employment status form',
     korrigeringKvittering:
-        'You have submitted the changes to your employment status form. The changes will be processed manually by a caseworker, and the processing may take a few days. ',
-    korrigeringKvitteringMeldingSaksbehandler:
-        'You will either receive a message from the caseworker at ',
+        'Your changes have been sent to Nav. A caseworker will review them manually. This may take a few days. ',
+    korrigeringKvitteringMeldingSaksbehandler: 'You will get a message from a caseworker on ',
     korrigeringKvitteringForsideLenke: 'nav.no/minside',
-    korrigeringKvitteringUtbetaling: ', or you can check any payments at ',
+    korrigeringKvitteringUtbetaling: ', or you can check your payments on ',
     korrigeringKvitteringUtbetalingerLenke: 'nav.no/minside/utbetalinger',
     korrigeringIngenEndringer: 'You have not made any changes to this employment status form. ',
     korrigeringIngenEndringerTilbake: 'Return to edit employment status form',
 
     juleferieInfo:
-        'If your programme is closed due to the Christmas holidays, you must report “participated” for the days you were scheduled to attend the programme. 🎄🎅🤶',
+        'If your programme is closed due to the Christmas holidays, report “participated” for the days you were scheduled to attend. 🎄🎅🤶',
     påskeferieInfo:
-        'If your employment scheme is closed due to the Easter holidays, you must report “participated” for the days you were scheduled to attend the scheme. 🐣🐇🪺',
+        'If your employment scheme is closed due to the Easter holidays, report “participated” for the days you were scheduled to attend. 🐣🐇🪺',
     sommerferieInfoStart:
-        'You must submit an employment status form even during the summer holidays. ' +
-        'The rules for employment scheme benefits during the summer holidays depend on which scheme you are participating in. ' +
-        'You are not entitled to employment scheme benefits if you are on holiday, and you must report this as other absence. ' +
-        'As a general rule, training schemes do not give the right to employment scheme benefits during the summer holidays. You must select “other absence”, unless the scheme has lasted for more than one school year and ',
+        'You must submit an employment status form during the summer holidays too. ' +
+        'The rules depend on which scheme you are in. ' +
+        'You cannot get benefits when you are on holiday — report holiday days as “other absence”. ' +
+        'Training schemes usually do not give benefits during the summer holidays. Select “other absence”, unless your scheme has lasted more than one school year and ',
     sommerferieInfoListe: [
-        'you are unable to work for health reasons, or',
-        'you are not entitled to holiday pay',
+        'you cannot work for health reasons, or',
+        'you do not have the right to holiday pay',
     ],
     sommerferieInfoLesMer:
-        'Other schemes may give the right to employment scheme benefits if the organiser is closed for the summer holidays. In that case, you must select “participated”. Read more at ',
+        'Other schemes may give benefits if the organiser is closed for the summer holidays. If so, select “participated”. Read more at ',
     sommerferieInfoLenkeTekst: 'Holiday and holiday pay',
     sommerferieInfoLenkeUrl: 'https://www.nav.no/feriepenger/en#employment-scheme-benefit',
 } as const satisfies TeksterRecord;

@@ -78,14 +78,14 @@ export const teksterNb = {
         `${fraOgMed} til ${tilOgMed}`,
 
     fraværHjelpLesMerSykListe: [
-        'Du skal velge «syk» hvis du har vært for syk til å kunne delta på tiltaksdagen. Du kan ha rett til tiltakspenger når du er syk. Det er derfor viktig at du melder om dette.',
-        'Du får utbetalt full stønad de 3 første dagene du er syk. Er du syk mer enn 3 dager, får du utbetalt 75 prosent av full stønad resten av arbeidsgiverperioden. En arbeidsgiverperiode er på til sammen 16 virkedager.',
+        'Du skal velge «egen sykdom» hvis du har vært for syk til å kunne delta på tiltaksdagen. Du kan ha rett til tiltakspenger når du er syk. Det er derfor viktig at du melder om dette.',
+        'Du får utbetalt full stønad de 3 første dagene du er syk. Er du syk mer enn 3 dager, får du utbetalt 75 prosent av full stønad resten av arbeidsgiverperioden (de første 16 virkedagene du er syk).',
         'Du må ha sykmelding for å ha rett til tiltakspenger i mer enn 3 dager.',
     ],
 
     fraværHjelpLesMerSyktBarnListe: [
         'Du skal velge «sykt barn eller syk barnepasser» hvis du ikke kunne delta på tiltaksdagen fordi barnet ditt eller barnets barnepasser var syk.',
-        'Det er de samme reglene som gjelder for sykt barn/barnepasser som ved egen sykdom. Det vil si at du har rett til full utbetaling de tre første dagene og 75 prosent resten av arbeidsgiverperioden.',
+        'Det er de samme reglene som gjelder for sykt barn/barnepasser som ved egen sykdom. Det vil si at du har rett til full utbetaling de 3 første dagene og 75 prosent resten av arbeidsgiverperioden (de første 16 virkedagene).',
         'Du må sende legeerklæring for barnet ditt eller bekreftelse fra barnepasseren fra dag 4 for å ha rett til tiltakspenger i mer enn 3 dager.',
     ],
 
@@ -139,7 +139,7 @@ export const teksterNb = {
     ],
     utfyllingValgSyk: 'Fravær på grunn av egen sykdom',
     utfyllingValgSykBeskrivelse: 'Du deltok ikke i tiltaket fordi du var syk.',
-    utfyllingValgSykLesMer: 'Når skal jeg velge «sykdom»?',
+    utfyllingValgSykLesMer: 'Når skal jeg velge «egen sykdom»?',
     utfyllingValgSyktBarn: 'Sykt barn eller syk barnepasser',
     utfyllingValgSyktBarnLesMer: 'Når skal jeg velge «sykt barn eller syk barnepasser»?',
     utfyllingValgAnnetFravær: 'Annet fravær',
