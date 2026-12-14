@@ -9,6 +9,7 @@ import { addLocaleSuffix } from '@meldekort/common/urls';
 import { useMeldekortUtfylling } from '@context/meldekort-utfylling/useMeldekortUtfylling';
 import { Meldekort } from '@meldekort/common/typer/MeldekortBruker';
 import { useSpråk } from '@context/språk/useSpråk';
+import { AutomatiskBehandlingLesMer } from './AutomatiskBehandlingLesMer';
 
 import style from './TilUtfylling.module.css';
 
@@ -41,6 +42,7 @@ export const TilUtfylling = ({ nesteMeldekort }: Props) => {
                     {getTekstForSpråk({ id: 'forsideRiktigeOpplysningerLenke' })}
                 </EksternLenke>
             </div>
+            <AutomatiskBehandlingLesMer className={style.automatiskBehandling} />
             <Button
                 className={style.knapp}
                 variant={'primary'}

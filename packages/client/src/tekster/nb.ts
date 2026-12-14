@@ -51,6 +51,19 @@ export const teksterNb = {
     forsideRiktigeOpplysningerTittel: 'Takk for at du er ærlig',
     forsideRiktigeOpplysningerTekst: 'Det er viktig at du gir oss riktige opplysninger.',
     forsideRiktigeOpplysningerLenke: 'Les mer om viktigheten av å gi riktige opplysninger.',
+    forsideAutomatiskBehandlingTittel: 'Automatisk beregning av meldekort',
+    forsideAutomatiskBehandlingAvsnitt: [
+        'Nav kan behandle meldekortet ditt automatisk. Det betyr at avgjørelsen blir tatt av et system som bruker reglene i loven, uten at en saksbehandler har vurdert saken.',
+        'Systemet bruker opplysningene du gir i meldekortet. I tillegg henter Nav opplysninger fra andre kilder, for eksempel om andre stønader du får fra oss i samme periode.',
+        'Hvis opplysningene er uklare, eller systemet ikke kan avgjøre saken, vurderer en saksbehandler meldekortet ditt.',
+    ],
+    forsideAutomatiskBehandlingListe: [
+        'Du kan be om at en saksbehandler vurderer meldekortet ditt.',
+        'Du kan få en forklaring på avgjørelsen.',
+        'Du kan si fra hvis du er uenig, og du kan klage på vedtaket.',
+    ],
+    forsideAutomatiskBehandlingPersonvern: 'Les mer om hvordan Nav behandler personopplysninger i',
+    forsideAutomatiskBehandlingPersonvernLenke: 'personvernerklæringen',
     forsideGuidePanelLenkeTekst:
         'Ta kontakt med Nav hvis du er usikker på hvordan du skal fylle ut meldekortet.',
     forsideIngress: [

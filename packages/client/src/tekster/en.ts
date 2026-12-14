@@ -51,6 +51,19 @@ export const teksterEn = {
     forsideRiktigeOpplysningerTittel: 'Thank you for being honest',
     forsideRiktigeOpplysningerTekst: 'It is important that you give us correct information.',
     forsideRiktigeOpplysningerLenke: 'Read more about why you must give correct information.',
+    forsideAutomatiskBehandlingTittel: 'Automatic processing of employment status forms',
+    forsideAutomatiskBehandlingAvsnitt: [
+        'Nav may process your employment status form automatically. This means a system makes the decision using the rules in the law, without a caseworker reviewing your case.',
+        'The system uses the information you give in the form. Nav also gets information from other sources, such as other benefits you get from us in the same period.',
+        'If the information is unclear or the system cannot decide the case, a caseworker will review your form.',
+    ],
+    forsideAutomatiskBehandlingListe: [
+        'You can ask a caseworker to review your form.',
+        'You can get an explanation of the decision.',
+        'You can tell us if you disagree, and you can appeal the decision.',
+    ],
+    forsideAutomatiskBehandlingPersonvern: 'Read more about how Nav handles personal data in',
+    forsideAutomatiskBehandlingPersonvernLenke: 'the privacy policy',
     forsideGuidePanelLenkeTekst:
         'Contact Nav if you are not sure how to fill out the employment status form.',
     forsideIngress: [
